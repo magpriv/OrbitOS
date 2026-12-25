@@ -31,7 +31,7 @@ Versione attuale: **1.8**
 
 1. Collega la PSP al computer (Impostazioni > Connessione USB).
 2. Copia la cartella `installer-pronto/OrbitInstaller` in `PSP/GAME` sulla memory stick.
-3. Dentro è già inclusa la 1.8. Per usare un'altra versione, prendi la sua cartella da `versioni` e mettila lì. Se ce n'è più di una, l'installer ti fa scegliere.
+3. Dentro è già inclusa la 1.8. Per usare un'altra versione, metti lì la sua cartella. Se ce n'è più di una, l'installer ti fa scegliere.
 4. Scollega la PSP e apri **Gioco > Memory Stick > OrbitOS Installer**.
 5. Scegli se accendere la PSP in OrbitOS, poi premi **X**.
 
@@ -64,7 +64,6 @@ Se la PSP si spegne a metà, riapri l'installer e ripeti l'installazione.
 | Cartella | Contenuto |
 |---|---|
 | `installer-pronto/` | L'installer da copiare sulla PSP, con la 1.8 |
-| `versioni/` | Tutte le versioni pronte, dalla 1.0 alla 1.8 |
 | `note-di-rilascio/` | Novità e correzioni di ogni versione |
 | `installer/`, `plugin/` | Codice dell'installer e del plugin per i giochi |
 | `lang/` | Testi nelle 9 lingue |

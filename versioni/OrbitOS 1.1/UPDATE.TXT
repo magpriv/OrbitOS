@@ -1,4 +1,0 @@
-orbitos-update 1
-version 1.1
-file 50c8fe39b29e9ca7d53807e48474755394359d0c 1595680 EBOOT.PBP
-file 6b7e9b12f5d332411ff0cfeb4e01bcb69e20b6e4 18674 orbithome.prx
