@@ -12,7 +12,7 @@ Versione attuale: **1.8**
 | ![Musica](schermate/musica.png)<br>Musica | ![Foto](schermate/foto.png)<br>Foto |
 | ![Tasto PS](schermate/tasto-ps.png)<br>Pannello del tasto PS | ![Risparmio energetico](schermate/risparmio.png)<br>Risparmio energetico |
 
-*Schermate della versione 1.8, fatte nell'emulatore con giochi, brani e foto di esempio.*
+*Schermate fatte nell'emulatore con giochi, brani e foto di esempio.*
 
 ## Funzioni
 
