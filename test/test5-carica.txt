@@ -1,0 +1,12 @@
+info
+wait 9000
+info
+wait 9000
+info
+wait 9000
+info
+wait 9000
+info
+wait 9000
+info
+note fine

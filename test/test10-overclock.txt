@@ -1,0 +1,18 @@
+wait 2500
+press home
+wait 600
+press down
+press down
+press down
+wait 400
+shot o1
+press cross
+wait 1500
+shot o2
+press cross
+wait 1500
+shot o3
+press circle
+wait 500
+info
+note fine

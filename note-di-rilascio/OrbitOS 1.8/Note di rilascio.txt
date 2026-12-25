@@ -1,0 +1,35 @@
+﻿OrbitOS 1.8
+Data: 25 dicembre 2026
+Versione installata adesso sulla PSP
+
+
+CORREZIONI
+- File: con nomi molto lunghi (oltre 111 caratteri) si poteva cancellare un file al posto di un altro.
+  Ora viene cancellato quello giusto; se il percorso è troppo lungo, OrbitOS lo dice e non tocca niente.
+- Impostazioni: vengono scritte in un file nuovo e poi scambiate, così uno spegnimento improvviso
+  non le fa perdere.
+- Aggiornamenti: se manca la corrente durante lo scambio della schermata iniziale, la PSP parte dal
+  menu Sony. Aprendo OrbitOS dal menu Gioco, tutto torna a posto da solo.
+- Registro (LAUNCH.TXT): oltre 128 KB ne comincia uno nuovo e tiene il precedente come LAUNCH.OLD.
+- Giochi, copertine e musica danneggiati: controlli più severi. La musica si ferma dopo un giro di
+  brani illeggibili invece di riprovarci all'infinito.
+
+NOVITÀ
+- Impostazioni > Test automatici, spento di serie: i test lasciati dal computer sulla scheda partono
+  solo se è acceso.
+
+VERIFICATO SULLA CONSOLE
+- Installazione della 1.8 con il nuovo scambio, tre giri dei menu a 60 fotogrammi al secondo,
+  memoria usata sempre uguale, interruttore dei test.
+
+VERIFICATO SULL'EMULATORE
+- Cancellazione con nomi lunghi, recupero dopo un salvataggio e un aggiornamento interrotti,
+  133 file di prova quasi tutti danneggiati, test ignorato quando l'interruttore è spento.
+
+NON PROVATO
+- L'arresto della musica dopo soli brani illeggibili.
+
+LIMITI NOTI
+- Gli aggiornamenti controllano che i file siano integri, non chi li ha fatti.
+- La carica USB resta irregolare.
+- Gli interruttori dentro i giochi non sono ancora stati confermati sulla console.

@@ -1,0 +1,19 @@
+﻿OrbitOS 1.3
+Data: 24 dicembre 2026
+
+
+CORREZIONI
+- Avviso di Windows "Analizzare e correggere Unità USB":
+  dopo la modalità USB la PSP continuava a usare il vecchio elenco dei file della scheda,
+  con il rischio di creare errori sul disco. Ora lo rilegge ogni volta.
+- OrbitOS aspetta che la scheda sia di nuovo pronta prima di scriverci.
+- Le righe di registro della sessione USB restano in memoria finché non sono salvate.
+
+VERIFICATO SULLA CONSOLE
+- Due collegamenti di fila con la 1.3 definitiva: nessun errore sulla scheda.
+
+LIMITI NOTI
+- Se stacchi il cavo senza espellere la PSP da Windows, l'avviso può tornare.
+- La carica USB parte, ma a volte in ritardo.
+- I test funzionano solo nei menu di OrbitOS, non dentro i giochi.
+- In GBAdhoc il tasto PS mostra ancora la schermata Sony.

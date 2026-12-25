@@ -1,0 +1,39 @@
+# File prodotti dalla compilazione
+build/
+*.o
+*.elf
+/EBOOT.PBP
+/PARAM.SFO
+/*.prx
+/plugin/*.prx
+/plugin/font.h
+/plugin/exports.c
+/installer/EBOOT.PBP
+/installer/PARAM.SFO
+/installer/*.prx
+
+# Font: da aggiungere a mano (vedi README)
+fonts/
+
+# Librerie di ARK-4: da aggiungere a mano (vedi README)
+*.a
+
+# Copie di lavoro e contenuti della PSP
+/pronto/
+/test/risultati-*/
+punto-ripristino*/
+backup-psp*/
+*.iso
+*.cso
+SAVEDATA/
+
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# Windows, macOS ed editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/

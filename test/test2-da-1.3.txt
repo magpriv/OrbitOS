@@ -1,0 +1,46 @@
+# installa un aggiornamento da remoto (partendo dalla 1.3)
+wait 1000
+press right
+press right
+press right
+press right
+press right
+press right
+press cross
+wait 400
+press up
+press up
+press up
+press up
+press up
+press up
+press up
+press up
+press up
+press up
+press up
+press up
+press down
+press down
+press down
+press down
+press down
+press down
+press down
+press down
+press down
+press down
+wait 300
+shot 10_voce
+press cross
+wait 8000
+shot 11_pronto
+press cross
+wait 700
+shot 12_installa
+wait 36000
+shot 13_finito
+note premo riavvia
+press cross
+wait 8000
+note il riavvio non e partito

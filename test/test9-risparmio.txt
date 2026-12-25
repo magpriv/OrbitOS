@@ -1,0 +1,74 @@
+wait 3500
+note avvio, acceso a mano da prima
+info
+press home
+wait 600
+press down
+press down
+press cross
+wait 900
+press circle
+wait 1500
+note spento
+info
+batt 39
+wait 2500
+note auto 222
+info
+press right
+press right
+press right
+press right
+press right
+press right
+press cross
+wait 500
+press down
+press down
+press down
+press down
+press down
+press cross
+wait 500
+press down
+press down
+press down
+press right
+wait 700
+press circle
+wait 300
+press circle
+wait 500
+press left
+press left
+press left
+press left
+press left
+press left
+wait 2500
+note home 133
+info
+press right
+press right
+press right
+press right
+press right
+press right
+press cross
+wait 500
+press cross
+wait 1200
+note scheda 133
+info
+press down
+press down
+press down
+press left
+wait 600
+press circle
+wait 300
+batt 90
+wait 1500
+note finito
+info
+note fine

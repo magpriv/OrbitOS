@@ -1,0 +1,22 @@
+﻿OrbitOS 1.7
+Data: 25 dicembre 2026
+
+
+NOVITÀ
+- Overclock: interruttore nel pannello del tasto PS, nei menu e dentro i giochi.
+    Acceso: i giochi vanno sempre a 333 MHz. Spento: vanno alla velocità che chiedono loro.
+    Dai menu vale dal prossimo gioco avviato; dentro un gioco vale appena torni a giocare.
+- È la stessa opzione "overclock" di ARK: OrbitOS cambia solo quella riga delle sue impostazioni.
+- Se il risparmio energetico è attivo con "Velocità CPU nei giochi" a 222 MHz, vince il risparmio.
+
+VERIFICATO SULLA CONSOLE
+- Interruttore nei menu: spento e riacceso, il resto delle impostazioni di ARK resta identico.
+
+DA PROVARE SULLA CONSOLE
+- Gli interruttori dentro i giochi (risparmio e overclock): provati solo sull'emulatore, dove la
+  velocità vera della CPU non si può misurare.
+
+LIMITI NOTI
+- Se spegni l'overclock dentro un gioco avviato con l'overclock acceso, quel gioco va a 222 MHz fino
+  al prossimo avvio, anche se di suo ne chiederebbe di più.
+- Gli altri limiti della 1.6 restano.

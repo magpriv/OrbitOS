@@ -1,0 +1,30 @@
+﻿OrbitOS 1.4
+Data: 25 dicembre 2026
+
+
+NOVITÀ
+- Impostazioni > Lingua: nove lingue.
+  English, Italiano, Español, Français, Deutsch, Português, Русский, 简体中文, 日本語.
+  Sinistra e destra cambiano subito lingua, X apre l'elenco.
+- La prima volta OrbitOS prende la lingua già impostata sulla PSP.
+- La lingua vale anche per il pannello del tasto PS dentro ai giochi.
+- Date, ore di gioco e avvisi seguono la lingua scelta.
+
+MODIFICHE
+- Lettere accentate e cirillico si vedono anche nei titoli di brani e file
+  (prima "è" diventava "e" e il russo diventava "?").
+- Nelle finestre di conferma il testo va a capo da solo.
+- Il programma pesa 2,5 MB invece di 1,6: sono i caratteri in più.
+
+VERIFICATO SULLA CONSOLE
+- Aggiornamento dalla 1.3 e riavvio automatico.
+- Impostazioni in tutte e nove le lingue, a 60 fotogrammi al secondo.
+- Tasto PS dentro a un gioco: scritte in italiano e ritorno a OrbitOS.
+- Memoria libera uguale alla 1.3 e scheda senza errori.
+
+LIMITI NOTI
+- Titoli di brani e file in cinese o giapponese: si vedono solo i caratteri usati nei menu, gli altri diventano "?".
+- Alcuni messaggi di errore rari restano in inglese.
+- Se stacchi il cavo senza espellere la PSP da Windows, l'avviso sulla scheda può tornare.
+- La carica USB parte, ma a volte in ritardo.
+- In GBAdhoc il tasto PS mostra ancora la schermata Sony.

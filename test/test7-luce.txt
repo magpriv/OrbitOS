@@ -1,0 +1,15 @@
+wait 1500
+info
+bright 0
+info
+bright 1
+info
+bright 2
+info
+bright 3
+info
+bright 4
+info
+bright 3
+info
+note fine

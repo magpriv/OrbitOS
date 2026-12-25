@@ -1,0 +1,16 @@
+﻿OrbitOS 1.5
+Data: 25 dicembre 2026
+
+
+MODIFICHE
+- Carica USB: se la batteria non carica, OrbitOS spegne e riaccende il caricatore e riprova,
+  anche in modalità USB.
+- Il registro annota i dati della batteria (tensione e capacità).
+
+VERIFICATO SULLA CONSOLE
+- Aggiornamento dalla 1.4 e riavvio automatico.
+
+LIMITI NOTI
+- La carica USB NON funziona ancora: in quattro minuti di prova la batteria è scesa dal 77 al 73%.
+  Causa non trovata. Usare il caricatore a muro.
+- Gli altri limiti della 1.4 restano.

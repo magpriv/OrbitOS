@@ -1,0 +1,24 @@
+﻿OrbitOS 1.0
+Data: 24 dicembre 2026
+Prima versione di OrbitOS
+
+
+NOVITÀ
+- Nuovo nome OrbitOS in tutti i menu e nella schermata del tasto PS dentro i giochi.
+- Nuova icona: un pianeta con la sua orbita.
+- Nuova schermata Settings > Updates per aggiornare OrbitOS dalla PSP:
+  - mentre il PC usa la scheda, OrbitOS non ci scrive;
+  - ogni file viene controllato prima e dopo la copia;
+  - la versione precedente resta da parte e si può ripristinare;
+  - se la PSP si spegne a metà, al riavvio il file mancante viene recuperato.
+- Avvio diretto nel menu all'accensione e all'uscita dai giochi.
+- Tasto PS a tema, nei menu e dentro i giochi ISO.
+- Barra del volume che compare quando lo cambi.
+- Carica tramite USB (Settings > Charge over USB).
+
+CORREZIONI
+- Registro e impostazioni non vengono più scritti sulla scheda durante la modalità USB.
+  È la causa più probabile del vecchio errore 80020001.
+
+LIMITI NOTI
+- In GBAdhoc il tasto PS mostra ancora la schermata Sony.

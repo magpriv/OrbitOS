@@ -1,0 +1,31 @@
+﻿OrbitOS 1.6
+Data: 25 dicembre 2026
+
+
+NOVITÀ
+- Risparmio energetico: interruttore nel pannello del tasto PS, nei menu e dentro i giochi.
+- Impostazioni > Risparmio energetico:
+    Adesso                    acceso o spento
+    Si attiva da solo         Mai, oppure sotto il 10%...90% (di serie: sotto il 40%)
+    Luminosità schermo        Invariata, Bassa (44%), Minima (20%) (di serie: Bassa)
+    Velocità CPU nei menu     Invariata, 222 MHz, 133 MHz (di serie: 222 MHz)
+    Velocità CPU nei giochi   Invariata, 222 MHz (di serie: Invariata)
+- Quando si attiva da solo si spegne da solo sotto carica o 3 punti sopra la soglia. Se lo spegni
+  a mano con la batteria bassa resta spento fino alla ricarica.
+- Alla fine torna la tua luminosità. Se la cambi col tasto mentre è attivo, vale la tua.
+- La batteria in alto diventa verde quando il risparmio è attivo.
+
+CORREZIONI
+- Home più fluida: da circa 30 a 60 fotogrammi al secondo con le copertine grandi.
+- "Velocità CPU" nelle impostazioni ora ha effetto: prima l'opzione "overclock" di ARK la bloccava.
+
+VERIFICATO SULLA CONSOLE
+- Attivazione automatica (batteria simulata al 39%), luminosità, CPU a 222 e 133 MHz nei menu.
+- Il livello del plugin BetterBright non viene toccato.
+
+DA PROVARE SULLA CONSOLE
+- L'interruttore dentro i giochi: provato solo sull'emulatore.
+
+LIMITI NOTI
+- La carica USB funziona a tratti: durante le prove è salita dal 70 all'85%, poi si è fermata.
+- Il misuratore interno della PSP dice sempre 333 MHz quando "overclock" di ARK è attivo.

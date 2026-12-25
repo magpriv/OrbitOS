@@ -1,0 +1,321 @@
+# where:max px | English (the key) | Italiano | Espanol | Francais | Deutsch | Portugues | Russkij | Zhongwen | Nihongo
+# {O} is the system's name. Same %-codes in the same order in every column. DLG: dialog text, wraps by itself.
+# --- titles and tiles
+F_TITLE:200|Home|Home|Inicio|Accueil|Home|Início|Главная|主页|ホーム
+F_TITLE:200|Games|Giochi|Juegos|Jeux|Spiele|Jogos|Игры|游戏|ゲーム
+F_TITLE:200|Music|Musica|Música|Musique|Musik|Música|Музыка|音乐|ミュージック
+F_TITLE:200|Videos|Video|Vídeos|Vidéos|Videos|Vídeos|Видео|视频|ビデオ
+F_TITLE:200|Photos|Foto|Fotos|Photos|Fotos|Fotos|Фото|照片|フォト
+F_TITLE:200|Files|File|Archivos|Fichiers|Dateien|Arquivos|Файлы|文件|ファイル
+F_TITLE:250|Settings|Impostazioni|Ajustes|Réglages|Einstellungen|Ajustes|Настройки|设置|設定
+F_TITLE:200|Songs|Brani|Canciones|Titres|Titel|Músicas|Песни|歌曲|曲
+F_TITLE:300|Updates|Aggiornamenti|Actualizaciones|Mises à jour|Updates|Atualizações|Обновления|更新|アップデート
+F_TITLE:300|About|Informazioni|Acerca de|À propos|Info|Sobre|О системе|关于|システム情報
+# --- hints and short buttons
+F_BTN:70|Play|Avvia|Jugar|Jouer|Spielen|Jogar|Играть|启动|プレイ
+F_HINT:75|Play song|Ascolta|Escuchar|Écouter|Abspielen|Ouvir|Слушать|播放|再生
+F_HINT:75|Pause|Pausa|Pausa|Pause|Pause|Pausa|Пауза|暂停|一時停止
+F_HINT:75|Open|Apri|Abrir|Ouvrir|Öffnen|Abrir|Открыть|打开|開く
+F_HINT:75|Menu|Menu|Menú|Menu|Menü|Menu|Меню|菜单|メニュー
+F_HINT:75|Back|Indietro|Atrás|Retour|Zurück|Voltar|Назад|返回|戻る
+F_HINT:75|Filter|Filtro|Filtro|Filtre|Filter|Filtro|Фильтр|筛选|絞り込み
+F_HINT:75|Options|Opzioni|Opciones|Options|Optionen|Opções|Опции|选项|オプション
+F_HINT:75|Page|Pagina|Página|Page|Seite|Página|Страница|翻页|ページ
+F_HINT:75|View|Guarda|Ver|Voir|Ansehen|Ver|Смотреть|查看|見る
+F_HINT:75|Next|Altre|Más|Suivante|Weiter|Próxima|Далее|下一张|次へ
+F_BTN:75|Watch|Guarda|Ver|Voir|Ansehen|Ver|Смотреть|观看|見る
+F_HINT:75|Change|Cambia|Cambiar|Modifier|Ändern|Mudar|Изменить|更改|変更
+F_HINT:75|List|Elenco|Lista|Liste|Liste|Lista|Список|列表|一覧
+F_HINT:75|Turn on|Attiva|Activar|Activer|Starten|Ativar|Включить|开启|オンにする
+F_HINT:75|Choose|Scegli|Elegir|Choisir|Wählen|Escolher|Выбрать|选择|決定
+F_HINT:75|Close|Chiudi|Cerrar|Fermer|Schließen|Fechar|Закрыть|关闭|閉じる
+F_HINT:75|Skip|Salta|Saltar|Passer|Springen|Pular|Перейти|切歌|スキップ
+F_HINT:75|Shuffle|Casuale|Aleatorio|Aléatoire|Zufall|Aleatório|Вперемешку|随机|シャッフル
+F_HINT:75|Repeat|Ripeti|Repetir|Répéter|Wiederholen|Repetir|Повтор|循环|リピート
+F_HINT:75|Volume|Volume|Volumen|Volume|Lautstärke|Volume|Громкость|音量|音量
+F_HINT:75|Start|Inizia|Empezar|Commencer|Starten|Começar|Начать|开始|開始
+F_HINT:75|Continue|Continua|Continuar|Continuer|Weiter|Continuar|Дальше|继续|続ける
+F_HINT:75|Install|Installa|Instalar|Installer|Installieren|Instalar|Установить|安装|インストール
+F_HINT:75|Restart|Riavvia|Reiniciar|Redémarrer|Neu starten|Reiniciar|Перезапуск|重启|再起動
+F_HINT:120|Previous version|Versione precedente|Versión anterior|Version précédente|Frühere Version|Versão anterior|Прошлая версия|上一版本|前のバージョン
+F_BTN:110|Not now|Non ora|Ahora no|Pas maintenant|Nicht jetzt|Agora não|Не сейчас|暂不|後で
+F_BTN:115|OK|OK|OK|OK|OK|OK|OK|确定|OK
+F_BTN:115|Cancel|Annulla|Cancelar|Annuler|Abbrechen|Cancelar|Отмена|取消|キャンセル
+F_BTN:115|Delete|Elimina|Eliminar|Supprimer|Löschen|Excluir|Удалить|删除|削除
+F_BTN:115|Keep|Mantieni|Conservar|Garder|Behalten|Manter|Оставить|保留|残す
+F_BTN:115|Stay|Rimani|Quedarse|Rester|Bleiben|Ficar|Остаться|留在这里|このまま
+F_BTN:115|Stop|Ferma|Detener|Arrêter|Beenden|Parar|Остановить|停止|停止
+F_BTN:115|Keep on|Continua|Seguir|Continuer|Weiter|Continuar|Продолжить|继续使用|続ける
+F_BTN:115|Go back|Torna indietro|Volver|Revenir|Zurückkehren|Reverter|Вернуть|恢复|元に戻す
+F_ROW:150|Rename|Rinomina|Renombrar|Renommer|Umbenennen|Renomear|Переименовать|重命名|名前を変更
+# --- home
+F_TILE:200|No games on the card|Nessun gioco sulla scheda|No hay juegos en la tarjeta|Aucun jeu sur la carte|Keine Spiele auf der Karte|Nenhum jogo no cartão|На карте нет игр|存储卡上没有游戏|ゲームがありません
+F_TOAST:448|No games on the memory stick|Nessun gioco sulla memory stick|No hay juegos en la memory stick|Aucun jeu sur la memory stick|Keine Spiele auf dem Memory Stick|Nenhum jogo no memory stick|На карте памяти нет игр|记忆棒上没有游戏|メモリースティックにゲームがありません
+F_META:104|1 game|1 gioco|1 juego|1 jeu|1 Spiel|1 jogo|Игр: 1|1 个游戏|ゲーム 1本
+F_META:104|%d games|%d giochi|%d juegos|%d jeux|%d Spiele|%d jogos|Игр: %d|%d 个游戏|ゲーム %d本
+F_META:104|Looking...|Cerco...|Buscando...|Recherche...|Suche...|Procurando...|Поиск...|正在查找...|検索中...
+F_META:104|1 song|1 brano|1 canción|1 titre|1 Titel|1 música|Песен: 1|1 首歌曲|1曲
+F_META:104|%d songs|%d brani|%d canciones|%d titres|%d Titel|%d músicas|Песен: %d|%d 首歌曲|%d曲
+F_TITLE:276|No songs yet|Ancora nessun brano|Aún sin canciones|Aucun titre|Noch keine Titel|Nenhuma música|Песен пока нет|还没有歌曲|曲がありません
+F_META:104|1 video|1 video|1 vídeo|1 vidéo|1 Video|1 vídeo|Видео: 1|1 个视频|ビデオ 1本
+F_META:104|%d videos|%d video|%d vídeos|%d vidéos|%d Videos|%d vídeos|Видео: %d|%d 个视频|ビデオ %d本
+F_NAME:220|No videos yet|Ancora nessun video|Aún sin vídeos|Aucune vidéo|Noch keine Videos|Nenhum vídeo|Видео пока нет|还没有视频|ビデオなし
+F_META:104|1 photo|1 foto|1 foto|1 photo|1 Foto|1 foto|Фото: 1|1 张照片|写真 1枚
+F_META:104|%d photos|%d foto|%d fotos|%d photos|%d Fotos|%d fotos|Фото: %d|%d 张照片|写真 %d枚
+F_NAME:300|No photos yet|Ancora nessuna foto|Aún sin fotos|Aucune photo|Noch keine Fotos|Nenhuma foto|Фото пока нет|还没有照片|写真なし
+F_META:104|%s free|%s liberi|%s libres|%s libres|%s frei|%s livres|Свободно %s|剩余 %s|空き %s
+F_META:104|Sound, USB, about|Suoni, USB, info|Sonido, USB, info|Sons, USB, infos|Ton, USB, Info|Som, USB, info|Звук, USB, инфо|声音、USB、关于|音、USB、情報
+# --- games
+F_PILL:60|All|Tutti|Todos|Tous|Alle|Todos|Все|全部|すべて
+F_TILE:232|No %s games on the card|Nessun gioco %s sulla scheda|No hay juegos %s en la tarjeta|Aucun jeu %s sur la carte|Keine %s-Spiele auf der Karte|Nenhum jogo %s no cartão|На карте нет игр %s|存储卡上没有 %s 游戏|%sのゲームがありません
+F_DATE:200|Loading|Caricamento|Cargando|Chargement|Lädt|Carregando|Загрузка|正在加载|読み込み中
+F_META:80|Game|Gioco|Juego|Jeu|Spiel|Jogo|Игра|游戏|ゲーム
+F_META:90|Today|Oggi|Hoy|Aujourd’hui|Heute|Hoje|Сегодня|今天|今日
+F_META:90|Yesterday|Ieri|Ayer|Hier|Gestern|Ontem|Вчера|昨天|昨日
+F_META:90|%d days ago|%d giorni fa|hace %d días|il y a %d jours|vor %d Tagen|há %d dias|%d дн. назад|%d 天前|%d日前
+F_META:90|%u h %u min|%u h %u min|%u h %u min|%u h %u min|%u Std %u Min|%u h %u min|%u ч %u мин|%u 小时 %u 分|%u時間%u分
+F_META:90|%u min|%u min|%u min|%u min|%u Min|%u min|%u мин|%u 分钟|%u分
+# --- days and months
+F_DATE:40|Sun|Dom|Dom|Dim|So|Dom|Вс|周日|日
+F_DATE:40|Mon|Lun|Lun|Lun|Mo|Seg|Пн|周一|月
+F_DATE:40|Tue|Mar|Mar|Mar|Di|Ter|Вт|周二|火
+F_DATE:40|Wed|Mer|Mié|Mer|Mi|Qua|Ср|周三|水
+F_DATE:40|Thu|Gio|Jue|Jeu|Do|Qui|Чт|周四|木
+F_DATE:40|Fri|Ven|Vie|Ven|Fr|Sex|Пт|周五|金
+F_DATE:40|Sat|Sab|Sáb|Sam|Sa|Sáb|Сб|周六|土
+F_DATE:50|Jan|gen|ene|janv.|Jan.|jan|янв.|1月|1月
+F_DATE:50|Feb|feb|feb|févr.|Feb.|fev|февр.|2月|2月
+F_DATE:50|Mar|mar|mar|mars|März|mar|марта|3月|3月
+F_DATE:50|Apr|apr|abr|avr.|Apr.|abr|апр.|4月|4月
+F_DATE:50|May|mag|may|mai|Mai|mai|мая|5月|5月
+F_DATE:50|Jun|giu|jun|juin|Juni|jun|июня|6月|6月
+F_DATE:50|Jul|lug|jul|juil.|Juli|jul|июля|7月|7月
+F_DATE:50|Aug|ago|ago|août|Aug.|ago|авг.|8月|8月
+F_DATE:50|Sep|set|sep|sept.|Sept.|set|сент.|9月|9月
+F_DATE:50|Oct|ott|oct|oct.|Okt.|out|окт.|10月|10月
+F_DATE:50|Nov|nov|nov|nov.|Nov.|nov|нояб.|11月|11月
+F_DATE:50|Dec|dic|dic|déc.|Dez.|dez|дек.|12月|12月
+F_META:120|Today, %02d:%02d|Oggi, %02d:%02d|Hoy, %02d:%02d|Aujourd’hui, %02d:%02d|Heute, %02d:%02d|Hoje, %02d:%02d|Сегодня, %02d:%02d|今天 %02d:%02d|今日 %02d:%02d
+F_META:120|Yesterday, %02d:%02d|Ieri, %02d:%02d|Ayer, %02d:%02d|Hier, %02d:%02d|Gestern, %02d:%02d|Ontem, %02d:%02d|Вчера, %02d:%02d|昨天 %02d:%02d|昨日 %02d:%02d
+# --- files
+F_META:80|Folder|Cartella|Carpeta|Dossier|Ordner|Pasta|Папка|文件夹|フォルダー
+F_META:100|Disc image|Immagine disco|Imagen de disco|Image disque|Disc-Abbild|Imagem de disco|Образ диска|光盘映像|ディスクイメージ
+F_META:80|Data|Dati|Datos|Données|Daten|Dados|Данные|数据|データ
+F_META:80|Photo|Foto|Foto|Photo|Foto|Foto|Фото|照片|写真
+F_META:80|Video|Video|Vídeo|Vidéo|Video|Vídeo|Видео|视频|ビデオ
+F_META:80|Text|Testo|Texto|Texte|Text|Texto|Текст|文本|テキスト
+F_META:80|File|File|Archivo|Fichier|Datei|Arquivo|Файл|文件|ファイル
+F_META:80|Other|Altro|Otros|Autres|Anderes|Outros|Другое|其他|その他
+F_META:80|Free|Libero|Libre|Libre|Frei|Livre|Свободно|剩余|空き
+F_META:212|Folder · 1 item|Cartella · 1 elemento|Carpeta · 1 elemento|Dossier · 1 élément|Ordner · 1 Element|Pasta · 1 item|Папка · объектов: 1|文件夹 · 1 项|フォルダー · 1項目
+F_META:212|Folder · %d items|Cartella · %d elementi|Carpeta · %d elementos|Dossier · %d éléments|Ordner · %d Elemente|Pasta · %d itens|Папка · объектов: %d|文件夹 · %d 项|フォルダー · %d項目
+F_META:212|Folder · empty|Cartella · vuota|Carpeta · vacía|Dossier · vide|Ordner · leer|Pasta · vazia|Папка · пусто|文件夹 · 空|フォルダー · 空
+F_META:128|%s used of %s|%s usati di %s|%s usados de %s|%s utilisés sur %s|%s von %s belegt|%s usados de %s|Занято %s из %s|已用 %s / %s|使用 %s / %s
+F_META:128|%s free · counting...|%s liberi · conto...|%s libres · contando...|%s libres · calcul...|%s frei · zähle...|%s livres · contando...|Свободно %s · счёт...|剩余 %s · 统计中...|空き %s · 計算中...
+F_ROW:260|This folder can't be read|Impossibile leggere questa cartella|No se puede leer esta carpeta|Dossier illisible|Ordner nicht lesbar|Não foi possível ler esta pasta|Папку не удалось прочитать|无法读取此文件夹|フォルダーを読み込めません
+F_ROW:260|This folder is empty|Questa cartella è vuota|Esta carpeta está vacía|Ce dossier est vide|Dieser Ordner ist leer|Esta pasta está vazia|Эта папка пуста|此文件夹为空|フォルダーは空です
+F_ROW:300|This file is empty|Questo file è vuoto|Este archivo está vacío|Ce fichier est vide|Diese Datei ist leer|Este arquivo está vazio|Этот файл пуст|此文件为空|ファイルは空です
+F_DATE:140|%d lines · %s|%d righe · %s|%d líneas · %s|%d lignes · %s|%d Zeilen · %s|%d linhas · %s|Строк: %d · %s|%d 行 · %s|%d行 · %s
+F_TOAST:448|{O} plays MP3 songs. AT3 and other formats play from Sony's menu.|{O} riproduce gli MP3. AT3 e altri formati si aprono dal menu Sony.|{O} reproduce MP3. AT3 y otros formatos, desde el menú de Sony.|{O} lit les MP3. Les AT3 et autres se lisent depuis le menu Sony.|{O} spielt MP3. AT3 und anderes spielt das Sony-Menü ab.|{O} toca MP3. AT3 e outros formatos tocam no menu da Sony.|{O} играет MP3. AT3 и другие форматы — в меню Sony.|{O} 可播放 MP3。AT3 等格式请在索尼菜单中播放。|{O}はMP3を再生します。AT3などはソニーのメニューで。
+F_TOAST:448|The music library is still loading. Try again in a moment.|La musica si sta ancora caricando. Riprova tra un momento.|La música aún se está cargando. Prueba en un momento.|La musique se charge encore. Réessayez dans un instant.|Die Musik wird noch geladen. Gleich noch einmal versuchen.|A música ainda está carregando. Tente daqui a pouco.|Музыка ещё загружается. Повторите чуть позже.|音乐库仍在加载，请稍后再试。|曲を読み込み中です。少し待ってください。
+F_TOAST:448|This EBOOT isn't one {O} can start. Games start from Games.|{O} non può avviare questo EBOOT. I giochi partono da Giochi.|{O} no puede abrir este EBOOT. Los juegos se abren en Juegos.|{O} ne peut pas lancer cet EBOOT. Les jeux sont dans Jeux.|{O} kann dieses EBOOT nicht starten. Spiele starten unter Spiele.|{O} não abre este EBOOT. Os jogos abrem em Jogos.|{O} не может запустить этот EBOOT. Игры — в разделе «Игры».|{O} 无法启动此 EBOOT。请从“游戏”中启动。|このEBOOTは起動できません。「ゲーム」から起動します。
+F_TOAST:448|Disc images start from Games (they need to be in ISO).|Le immagini disco si avviano da Giochi (cartella ISO).|Las imágenes de disco se abren en Juegos (carpeta ISO).|Les images disque se lancent depuis Jeux (dossier ISO).|Disc-Abbilder starten unter Spiele (Ordner ISO).|As imagens de disco abrem em Jogos (pasta ISO).|Образы дисков запускаются из «Игр» (папка ISO).|光盘映像请从“游戏”启动（须放在 ISO 文件夹）。|ディスクイメージは「ゲーム」から（ISOフォルダー）。
+F_TOAST:448|There's no viewer for %s files.|I file %s non si possono aprire qui.|Los archivos %s no se pueden abrir aquí.|Les fichiers %s ne s’ouvrent pas ici.|%s-Dateien lassen sich hier nicht öffnen.|Arquivos %s não abrem aqui.|Файлы %s здесь не открываются.|无法打开 %s 文件。|%sファイルは開けません。
+F_TOAST:448|This file can't be opened here.|Questo file non si può aprire qui.|Este archivo no se puede abrir aquí.|Ce fichier ne s’ouvre pas ici.|Diese Datei lässt sich hier nicht öffnen.|Este arquivo não abre aqui.|Этот файл здесь не открывается.|无法在此打开该文件。|このファイルは開けません。
+F_TOAST:448|Couldn't delete that.|Impossibile eliminarlo.|No se pudo eliminar.|Suppression impossible.|Löschen nicht möglich.|Não foi possível excluir.|Не удалось удалить.|无法删除。|削除できませんでした。
+F_NAME:260|%s is protected|%s è protetto|%s está protegido|%s est protégé|%s ist geschützt|%s está protegido|%s: защищено|%s 受保护|%sは保護されています
+F_NAME:260|Delete %s?|Eliminare %s?|¿Eliminar %s?|Supprimer %s ?|%s löschen?|Excluir %s?|Удалить %s?|删除 %s？|%sを削除しますか？
+DLG|1 file, %s. This can't be undone.|1 file, %s. Non si può annullare.|1 archivo, %s. No se puede deshacer.|1 fichier, %s. C’est irréversible.|1 Datei, %s. Das ist endgültig.|1 arquivo, %s. Não dá para desfazer.|Файлов: 1, %s. Отменить это нельзя.|1 个文件，%s。此操作无法撤销。|1ファイル、%s。元に戻せません。
+DLG|%d files, %s. This can't be undone.|%d file, %s. Non si può annullare.|%d archivos, %s. No se puede deshacer.|%d fichiers, %s. C’est irréversible.|%d Dateien, %s. Das ist endgültig.|%d arquivos, %s. Não dá para desfazer.|Файлов: %d, %s. Отменить это нельзя.|%d 个文件，%s。此操作无法撤销。|%dファイル、%s。元に戻せません。
+DLG|%s. This can't be undone.|%s. Non si può annullare.|%s. No se puede deshacer.|%s. C’est irréversible.|%s. Das ist endgültig.|%s. Não dá para desfazer.|%s. Отменить это нельзя.|%s。此操作无法撤销。|%s。元に戻せません。
+F_TOAST:448|The keyboard didn't open.|La tastiera non si è aperta.|El teclado no se abrió.|Le clavier ne s’est pas ouvert.|Die Tastatur ging nicht auf.|O teclado não abriu.|Клавиатура не открылась.|键盘未能打开。|キーボードを開けませんでした。
+F_TOAST:448|There's already something called %s here.|Qui c'è già qualcosa che si chiama %s.|Aquí ya hay algo llamado %s.|Il y a déjà un élément nommé %s ici.|%s gibt es hier schon.|Já existe algo chamado %s aqui.|Здесь уже есть %s.|此处已有名为 %s 的项目。|%sはすでにあります。
+F_TOAST:448|Couldn't rename it (0x%08X).|Impossibile rinominarlo (0x%08X).|No se pudo renombrar (0x%08X).|Impossible de renommer (0x%08X).|Umbenennen nicht möglich (0x%08X).|Não foi possível renomear (0x%08X).|Не удалось переименовать (0x%08X).|无法重命名 (0x%08X)。|名前を変更できません (0x%08X)
+F_TOAST:448|Renamed|Rinominato|Renombrado|Renommé|Umbenannt|Renomeado|Переименовано|已重命名|名前を変更しました
+F_TOAST:448|Couldn't delete everything (0x%08X).|Impossibile eliminare tutto (0x%08X).|No se pudo eliminar todo (0x%08X).|Tout n’a pas pu être supprimé (0x%08X).|Nicht alles gelöscht (0x%08X).|Não foi possível excluir tudo (0x%08X).|Удалено не всё (0x%08X).|未能全部删除 (0x%08X)。|一部を削除できません (0x%08X)
+F_TOAST:448|Deleted %s|Eliminato %s|Eliminado: %s|Supprimé : %s|%s gelöscht|Excluído: %s|Удалено: %s|已删除 %s|%sを削除しました
+F_TOAST:448|Deleting %s... %d of %d|Elimino %s... %d di %d|Eliminando %s... %d de %d|Suppression de %s... %d sur %d|%s wird gelöscht... %d von %d|Excluindo %s... %d de %d|Удаление %s... %d из %d|正在删除 %s... %d / %d|%sを削除中... %d / %d
+DLG|The memory stick itself can't be changed here.|La memory stick stessa non si può modificare da qui.|La memory stick en sí no se puede cambiar aquí.|La memory stick elle-même ne se modifie pas ici.|Der Memory Stick selbst lässt sich hier nicht ändern.|O próprio memory stick não pode ser alterado aqui.|Саму карту памяти здесь изменить нельзя.|不能在此更改记忆棒本身。|メモリースティック自体は変更できません。
+DLG|PSP/SYSTEM belongs to the PSP's own software.|PSP/SYSTEM appartiene al software della PSP.|PSP/SYSTEM es del software de la PSP.|PSP/SYSTEM appartient au logiciel de la PSP.|PSP/SYSTEM gehört zur Software der PSP.|PSP/SYSTEM pertence ao software do PSP.|PSP/SYSTEM принадлежит системе PSP.|PSP/SYSTEM 属于 PSP 系统软件。|PSP/SYSTEMはPSP本体のソフトウェア用です。
+DLG|SEPLUGINS holds the plugins ARK loads at start.|SEPLUGINS contiene i plugin che ARK carica all'avvio.|SEPLUGINS guarda los plugins que ARK carga al iniciar.|SEPLUGINS contient les plugins qu’ARK charge au démarrage.|SEPLUGINS enthält die Plugins, die ARK beim Start lädt.|SEPLUGINS guarda os plugins que o ARK carrega ao iniciar.|В SEPLUGINS лежат плагины, которые ARK загружает при старте.|SEPLUGINS 存放 ARK 启动时加载的插件。|SEPLUGINSにはARKが起動時に読み込むプラグインがあります。
+DLG|This is {O}'s own folder.|Questa è la cartella di {O}.|Esta es la carpeta de {O}.|C’est le dossier de {O}.|Das ist der Ordner von {O}.|Esta é a pasta do {O}.|Это папка самой {O}.|这是 {O} 自己的文件夹。|{O}のフォルダーです。
+DLG|This file is the home screen ARK starts.|Questo file è la schermata iniziale che ARK avvia.|Este archivo es la pantalla de inicio que abre ARK.|Ce fichier est l’écran d’accueil lancé par ARK.|Diese Datei ist der Startbildschirm, den ARK öffnet.|Este arquivo é a tela inicial que o ARK abre.|Этот файл — главный экран, который запускает ARK.|此文件是 ARK 启动的主屏幕。|ARKが起動するホーム画面のファイルです。
+DLG|ARK folders keep the custom firmware working.|Le cartelle ARK servono al firmware modificato.|Las carpetas ARK hacen funcionar el firmware modificado.|Les dossiers ARK font fonctionner le firmware modifié.|Die ARK-Ordner halten die Custom Firmware am Laufen.|As pastas ARK mantêm o firmware modificado funcionando.|Папки ARK нужны для работы прошивки.|ARK 文件夹维持自制固件运行。|ARKフォルダーはカスタムファームウェアに必要です。
+# --- music
+F_TOAST:300|Shuffle on|Casuale attivo|Aleatorio activado|Lecture aléatoire activée|Zufall an|Aleatório ligado|Вперемешку: вкл.|随机播放：开|シャッフル：オン
+F_TOAST:300|Shuffle off|Casuale disattivato|Aleatorio desactivado|Lecture aléatoire désactivée|Zufall aus|Aleatório desligado|Вперемешку: выкл.|随机播放：关|シャッフル：オフ
+F_TOAST:300|Repeat off|Ripetizione disattivata|Repetición desactivada|Répétition désactivée|Wiederholen aus|Repetição desligada|Повтор: выкл.|循环：关|リピート：オフ
+F_TOAST:300|Repeat all|Ripeti tutto|Repetir todo|Tout répéter|Alles wiederholen|Repetir tudo|Повтор всех|全部循环|全曲リピート
+F_TOAST:300|Repeat this song|Ripeti questo brano|Repetir esta canción|Répéter ce titre|Diesen Titel wiederholen|Repetir esta música|Повтор этой песни|单曲循环|1曲リピート
+F_META:276|Looking for music...|Cerco la musica...|Buscando música...|Recherche de musique...|Suche Musik...|Procurando músicas...|Поиск музыки...|正在查找音乐...|曲を検索中...
+F_TITLE:276|One moment|Un momento|Un momento|Un instant|Einen Moment|Um momento|Минутку|请稍候|お待ちください
+F_ARTIST:276|Put MP3s in the MUSIC folder|Metti gli MP3 nella cartella MUSIC|Pon los MP3 en la carpeta MUSIC|Mettez vos MP3 dans MUSIC|MP3s in den Ordner MUSIC legen|Ponha os MP3 na pasta MUSIC|Положите MP3 в папку MUSIC|将 MP3 放入 MUSIC 文件夹|MP3をMUSICフォルダーへ
+F_META:276|Connect by USB, copy them in, and they appear here.|Collega via USB, copiali lì e compariranno qui.|Conecta por USB, cópialos y aparecerán aquí.|Branchez l’USB, copiez-les : ils apparaîtront ici.|Per USB verbinden, kopieren, fertig.|Conecte por USB, copie e eles aparecem aqui.|Подключите USB, скопируйте, и они появятся тут.|用 USB 连接并复制后会显示在这里。|USBで接続してコピーすると表示されます。
+F_META:276|Playing from %s|Da %s|Desde %s|Lecture depuis %s|Aus %s|De %s|Из: %s|来自 %s|%sから再生中
+F_SMALL:200|Up next|Prossimo|A continuación|À suivre|Als Nächstes|A seguir|Далее|接下来|次の曲
+F_TILE:300|Ready to play|Pronto|Listo|Prêt|Bereit|Pronto|Готово к воспроизведению|准备播放|再生できます
+F_TILE:300|End of the list|Fine dell'elenco|Fin de la lista|Fin de la liste|Ende der Liste|Fim da lista|Конец списка|列表结束|リストの最後
+F_DATE:90|%d of %d|%d di %d|%d de %d|%d sur %d|%d von %d|%d de %d|%d из %d|%d / %d|%d / %d
+F_ARTIST:276|Unknown artist|Artista sconosciuto|Artista desconocido|Artiste inconnu|Unbekannter Interpret|Artista desconhecido|Неизвестный исполнитель|未知艺术家|不明なアーティスト
+F_META:190|Can't open this song (0x%08X)|Brano non apribile (0x%08X)|No se abre (0x%08X)|Titre illisible (0x%08X)|Titel geht nicht auf (0x%08X)|Não abre (0x%08X)|Не открывается (0x%08X)|无法打开歌曲 (0x%08X)|曲を開けません (0x%08X)
+F_META:190|Not a song the PSP can play (0x%08X)|Formato non adatto (0x%08X)|Formato no válido (0x%08X)|Format non pris en charge (0x%08X)|Format geht nicht (0x%08X)|Formato inválido (0x%08X)|Формат не подходит (0x%08X)|无法播放的格式 (0x%08X)|再生できない形式 (0x%08X)
+# --- photos and videos
+F_DATE:200|1 photo · %s|1 foto · %s|1 foto · %s|1 photo · %s|1 Foto · %s|1 foto · %s|Фото: 1 · %s|1 张照片 · %s|写真 1枚 · %s
+F_DATE:200|%d photos · %s|%d foto · %s|%d fotos · %s|%d photos · %s|%d Fotos · %s|%d fotos · %s|Фото: %d · %s|%d 张照片 · %s|写真 %d枚 · %s
+F_META:430|Put JPEG or PNG pictures in the PICTURE folder by USB.|Metti immagini JPEG o PNG nella cartella PICTURE via USB.|Pon imágenes JPEG o PNG en la carpeta PICTURE por USB.|Mettez des images JPEG ou PNG dans PICTURE par USB.|JPEG- oder PNG-Bilder per USB in den Ordner PICTURE legen.|Ponha imagens JPEG ou PNG na pasta PICTURE por USB.|Положите картинки JPEG или PNG в папку PICTURE по USB.|通过 USB 将 JPEG 或 PNG 图片放入 PICTURE 文件夹。|USBでJPEGやPNGをPICTUREフォルダーに入れてください。
+F_NAME:440|Can't show this picture|Impossibile mostrare questa immagine|No se puede mostrar esta imagen|Impossible d’afficher cette image|Bild kann nicht angezeigt werden|Não foi possível mostrar esta imagem|Не удаётся показать картинку|无法显示此图片|この写真は表示できません
+F_META:440|It may be damaged, or too big: PNGs up to 2.5 megapixels, JPEGs up to about 30.|Forse è rovinata o troppo grande: PNG fino a 2,5 megapixel, JPEG fino a circa 30.|Quizá esté dañada o sea muy grande: PNG hasta 2,5 megapíxeles, JPEG hasta unos 30.|Abîmée ou trop grande : PNG jusqu’à 2,5 mégapixels, JPEG jusqu’à 30 environ.|Beschädigt oder zu groß: PNG bis 2,5 Megapixel, JPEG bis etwa 30.|Danificada ou grande demais: PNG até 2,5 megapixels, JPEG até cerca de 30.|Повреждена или велика: PNG до 2,5 Мп, JPEG примерно до 30 Мп.|可能已损坏或过大：PNG 最大 250 万像素，JPEG 约 3000 万。|破損か大きすぎます：PNGは250万、JPEGは約3000万画素まで。
+F_NAME:260|Watch %s|Guarda %s|Ver %s|Voir %s|%s ansehen|Ver %s|Смотреть %s|观看 %s|%sを見る
+DLG|{O} can't play video yet, so Sony's player does.\n{O} closes; in Sony's menu choose\nVideo, then Memory Stick.|{O} non riproduce ancora i video: ci pensa il lettore Sony. {O} si chiude; nel menu Sony scegli Video, poi Memory Stick.|{O} aún no reproduce vídeo: lo hace el de Sony. {O} se cierra; en el menú de Sony elige Vídeo y luego Memory Stick.|{O} ne lit pas encore les vidéos : c’est le lecteur Sony. {O} se ferme ; dans le menu Sony, choisissez Vidéo, puis Memory Stick.|{O} spielt noch keine Videos, das macht Sonys Player. {O} schließt sich; im Sony-Menü Video, dann Memory Stick wählen.|{O} ainda não toca vídeo: quem toca é o da Sony. {O} fecha; no menu da Sony escolha Vídeo e depois Memory Stick.|{O} пока не играет видео, это делает плеер Sony. {O} закроется; в меню Sony выберите «Видео», затем Memory Stick.|{O} 还不能播放视频，将使用索尼播放器。{O} 会关闭；请在索尼菜单中选择“视频”，再选记忆棒。|{O}はまだ動画を再生できません。{O}を閉じ、ソニーのメニューでビデオ、メモリースティックの順に選んでください。
+F_DATE:200|1 video · %s|1 video · %s|1 vídeo · %s|1 vidéo · %s|1 Video · %s|1 vídeo · %s|Видео: 1 · %s|1 个视频 · %s|ビデオ 1本 · %s
+F_DATE:200|%d videos · %s|%d video · %s|%d vídeos · %s|%d vidéos · %s|%d Videos · %s|%d vídeos · %s|Видео: %d · %s|%d 个视频 · %s|ビデオ %d本 · %s
+F_META:226|MP4s go in the VIDEO folder|Gli MP4 vanno nella cartella VIDEO|Los MP4 van en la carpeta VIDEO|Les MP4 vont dans le dossier VIDEO|MP4s gehören in den Ordner VIDEO|Os MP4 vão na pasta VIDEO|MP4 кладите в папку VIDEO|MP4 请放入 VIDEO 文件夹|MP4はVIDEOフォルダーへ
+F_TILE:112|Add videos|Aggiungi video|Añadir vídeos|Ajouter|Videos hinzufügen|Adicionar vídeos|Добавить видео|添加视频|ビデオを追加
+F_META:112|MP4s to VIDEO, by USB|MP4 in VIDEO, via USB|MP4 en VIDEO, por USB|MP4 dans VIDEO|MP4 per USB in VIDEO|MP4 em VIDEO, por USB|MP4 в VIDEO по USB|USB 复制到 VIDEO|USBでVIDEOへ
+# --- settings
+F_ROW:200|Language|Lingua|Idioma|Langue|Sprache|Idioma|Язык|语言|言語
+F_ROW:200|Clock|Orologio|Reloj|Horloge|Uhr|Relógio|Часы|时钟|時計
+F_ROW:200|Button sounds|Suoni dei tasti|Sonido de botones|Sons des touches|Tastentöne|Sons dos botões|Звук кнопок|按键音|ボタン音
+F_ROW:200|Background|Sfondo|Fondo|Arrière-plan|Hintergrund|Fundo|Фон|背景|背景
+F_ROW:86|CPU speed|Velocità CPU|Ritmo CPU|Vitesse CPU|CPU-Takt|Ritmo CPU|Частота CPU|CPU 速度|CPU速度
+F_ROW:200|Home screen|Schermata iniziale|Pantalla de inicio|Écran d’accueil|Startbildschirm|Tela inicial|Главный экран|主屏幕|ホーム画面
+F_ROW:200|USB mode|Modalità USB|Modo USB|Mode USB|USB-Modus|Modo USB|Режим USB|USB 模式|USBモード
+F_ROW:200|Charge over USB|Carica con USB|Cargar por USB|Charge par USB|Laden über USB|Carregar por USB|Зарядка по USB|USB 充电|USB充電
+F_ROW:200|Wi-Fi|Wi-Fi|Wi-Fi|Wi-Fi|WLAN|Wi-Fi|Wi-Fi|Wi-Fi|Wi-Fi
+F_ROW:200|Frame meter|Contatore fotogrammi|Contador de fotogramas|Compteur d’images|Bildratenanzeige|Contador de quadros|Счётчик кадров|帧数显示|フレーム表示
+F_ROW:200|Start-up animation|Animazione di avvio|Animación de inicio|Animation de démarrage|Startanimation|Animação inicial|Анимация запуска|开机动画|起動アニメーション
+F_PILL:70|24-hour|24 ore|24 h|24 h|24 Std.|24 h|24 ч|24 小时|24時間
+F_PILL:70|12-hour|12 ore|12 h|12 h|12 Std.|12 h|12 ч|12 小时|12時間
+F_PILL:70|Light|Chiaro|Claro|Clair|Hell|Claro|Светлый|浅|明るい
+F_PILL:70|Medium|Medio|Medio|Moyen|Mittel|Médio|Средний|中|普通
+F_PILL:70|Dark|Scuro|Oscuro|Sombre|Dunkel|Escuro|Тёмный|深|暗い
+F_ROW:180|Switch on|Acceso|Encendido|Activé|An|Ligado|Включён|开关已开|オン
+F_ROW:180|Switch off|Spento|Apagado|Désactivé|Aus|Desligado|Выключен|开关已关|オフ
+F_ROW:200|%s on ARK-4|%s su ARK-4|%s en ARK-4|%s sur ARK-4|%s auf ARK-4|%s no ARK-4|%s на ARK-4|%s（ARK-4）|%s（ARK-4）
+F_TOAST:448|ARK's settings file wasn't found on the memory stick.|Non trovo il file di impostazioni di ARK sulla memory stick.|No se encontró el archivo de ajustes de ARK.|Le fichier de réglages d’ARK est introuvable.|Die ARK-Einstellungsdatei wurde nicht gefunden.|O arquivo de ajustes do ARK não foi encontrado.|Файл настроек ARK на карте не найден.|记忆棒上未找到 ARK 的设置文件。|ARKの設定ファイルが見つかりません。
+F_NAME:260|{O} isn't installed as the home screen|{O} non è la schermata iniziale|{O} no es la pantalla de inicio|{O} n’est pas l’écran d’accueil|{O} ist nicht der Startbildschirm|{O} não é a tela inicial|{O} не главный экран|{O} 未安装为主屏幕|{O}はホーム画面ではありません
+DLG|That is done once from the computer.\nThen this switch turns it on and off.|Si fa una volta sola dal computer. Poi questo interruttore lo attiva e lo disattiva.|Se hace una sola vez desde el ordenador. Luego este interruptor lo activa y desactiva.|Cela se fait une fois depuis l’ordinateur. Ensuite, ce réglage l’active ou le désactive.|Das geschieht einmal am Computer. Danach schaltet dieser Schalter es ein und aus.|Isso é feito uma vez pelo computador. Depois esta opção liga e desliga.|Это делается один раз с компьютера. Потом включается и выключается здесь.|需先在电脑上设置一次，之后可用此开关切换。|最初に一度だけPCで設定します。その後はここで切り替えられます。
+F_TOAST:448|Couldn't change ARK's settings. Nothing was changed.|Impossibile cambiare le impostazioni di ARK. Tutto resta com'era.|No se pudieron cambiar los ajustes de ARK. Todo sigue igual.|Réglages d’ARK non modifiés. Rien n’a changé.|ARK-Einstellungen nicht änderbar. Alles bleibt, wie es war.|Não foi possível mudar os ajustes do ARK. Nada mudou.|Не удалось изменить настройки ARK. Всё осталось как было.|无法更改 ARK 设置，未做任何更改。|ARKの設定を変更できません。元のままです。
+F_TOAST:448|Games now quit to {O}, and the PSP starts here.|Ora i giochi tornano a {O} e la PSP si avvia da qui.|Los juegos vuelven a {O} y la PSP arranca aquí.|Les jeux reviennent à {O} et la PSP démarre ici.|Spiele kehren zu {O} zurück, und die PSP startet hier.|Os jogos voltam ao {O} e o PSP inicia aqui.|Игры возвращаются в {O}, и PSP запускается здесь.|游戏将退回到 {O}，PSP 也从这里启动。|ゲーム終了後は{O}に戻り、PSPもここから起動します。
+F_TOAST:448|From the next quit or restart: Sony's menu.|Dalla prossima uscita o riavvio: menu Sony.|Desde la próxima salida o reinicio: menú de Sony.|À la prochaine sortie ou au redémarrage : menu Sony.|Ab dem nächsten Beenden oder Neustart: Sony-Menü.|Na próxima saída ou reinício: menu da Sony.|Со следующего выхода или запуска: меню Sony.|下次退出或重启后进入索尼菜单。|次の終了か再起動からソニーのメニューになります。
+F_TOAST:448|Wi-Fi follows the switch on the side of the PSP.|Il Wi-Fi segue l'interruttore sul lato della PSP.|El Wi-Fi sigue el interruptor lateral de la PSP.|Le Wi-Fi suit l’interrupteur sur le côté de la PSP.|WLAN folgt dem Schalter an der Seite der PSP.|O Wi-Fi segue a chave na lateral do PSP.|Wi-Fi включается переключателем сбоку PSP.|Wi-Fi 由 PSP 侧面的开关控制。|Wi-FiはPSP側面のスイッチで切り替えます。
+# --- about
+F_ROW:135|Launcher|Sistema|Sistema|Système|System|Sistema|Система|系统|システム
+F_ROW:135|Custom firmware|Firmware mod|Firmware mod|Firmware modifié|Custom Firmware|Firmware mod|Прошивка|自制固件|カスタムFW
+F_ROW:135|System software|Software PSP|Software PSP|Logiciel PSP|PSP-Software|Software do PSP|ПО PSP|系统软件|本体ソフト
+F_ROW:135|Memory Stick|Memory Stick|Memory Stick|Memory Stick|Memory Stick|Memory Stick|Карта памяти|记忆棒|メモリースティック
+F_ROW:135|Battery|Batteria|Batería|Batterie|Akku|Bateria|Батарея|电池|バッテリー
+F_ROW:135|Processor|Processore|Procesador|Processeur|Prozessor|Processador|Процессор|处理器|プロセッサー
+F_ROW:135|Library|Raccolta|Biblioteca|Bibliothèque|Bibliothek|Biblioteca|Медиатека|媒体库|ライブラリ
+F_ROW:300|ARK not found|ARK non trovato|ARK no encontrado|ARK introuvable|ARK nicht gefunden|ARK não encontrado|ARK не найден|未找到 ARK|ARKが見つかりません
+F_ROW:300|%s free of %s|%s liberi su %s|%s libres de %s|%s libres sur %s|%s von %s frei|%s livres de %s|Свободно %s из %s|剩余 %s / %s|空き %s / %s
+F_META:120|No battery|Nessuna batteria|Sin batería|Pas de batterie|Kein Akku|Sem bateria|Нет батареи|无电池|バッテリーなし
+F_META:120|%d%% · charging|%d%% · in carica|%d%% · cargando|%d%% · en charge|%d%% · lädt|%d%% · carregando|%d%% · зарядка|%d%% · 充电中|%d%% · 充電中
+F_ROW:300|%d%% · about %d h %02d min left|%d%% · ancora circa %d h %02d min|%d%% · quedan unas %d h %02d min|%d%% · encore environ %d h %02d min|%d%% · noch etwa %d Std %02d Min|%d%% · restam cerca de %d h %02d min|%d%% · осталось около %d ч %02d мин|%d%% · 约剩 %d 小时 %02d 分|%d%% · 残り約%d時間%02d分
+F_ROW:300|%d games · %d songs · %d photos · %d videos|%d giochi · %d brani · %d foto · %d video|%d juegos · %d canciones · %d fotos · %d vídeos|%d jeux · %d titres · %d photos · %d vidéos|%d Spiele · %d Titel · %d Fotos · %d Videos|%d jogos · %d músicas · %d fotos · %d vídeos|Игр %d · песен %d · фото %d · видео %d|游戏 %d · 歌曲 %d · 照片 %d · 视频 %d|ゲーム%d · 曲%d · 写真%d · ビデオ%d
+# --- USB mode
+F_NAME:260|Stop USB mode?|Fermare la modalità USB?|¿Detener el modo USB?|Arrêter le mode USB ?|USB-Modus beenden?|Parar o modo USB?|Остановить режим USB?|停止 USB 模式？|USBモードを終了しますか？
+DLG|Eject the memory stick on the computer first,\nor files still copying may be damaged.|Prima espelli la memory stick dal computer, o i file ancora in copia potrebbero rovinarsi.|Primero expulsa la memory stick en el ordenador, o los archivos que se copian podrían dañarse.|Éjectez d’abord la memory stick sur l’ordinateur, sinon les fichiers en cours de copie risquent d’être abîmés.|Zuerst den Memory Stick am Computer auswerfen, sonst können kopierte Dateien beschädigt werden.|Ejete primeiro o memory stick no computador, ou os arquivos em cópia podem se danificar.|Сначала извлеките карту на компьютере, иначе копируемые файлы могут повредиться.|请先在电脑上弹出记忆棒，否则正在复制的文件可能损坏。|先にPC側で取り出してください。コピー中のファイルが壊れることがあります。
+F_TITLE:440|USB mode didn't start|La modalità USB non è partita|El modo USB no se inició|Le mode USB n’a pas démarré|USB-Modus startet nicht|O modo USB não iniciou|Режим USB не запустился|USB 模式未能启动|USBモードを開始できません
+F_ROW:440|The PSP's USB driver said no. The code is in LAUNCH.TXT.|Il driver USB della PSP ha rifiutato. Il codice è in LAUNCH.TXT.|El controlador USB de la PSP se negó. El código está en LAUNCH.TXT.|Le pilote USB de la PSP a refusé. Le code est dans LAUNCH.TXT.|Der USB-Treiber der PSP lehnt ab. Der Code steht in LAUNCH.TXT.|O driver USB do PSP recusou. O código está em LAUNCH.TXT.|Драйвер USB отказал. Код записан в LAUNCH.TXT.|PSP 的 USB 驱动拒绝启动。代码见 LAUNCH.TXT。|USBドライバーのエラーです。コードはLAUNCH.TXTにあります。
+F_TITLE:440|Connected to computer|Collegata al computer|Conectada al ordenador|Connectée à l’ordinateur|Mit Computer verbunden|Conectado ao computador|Подключено к компьютеру|已连接到电脑|PCに接続中
+F_ROW:440|Your memory stick is open on the computer.|La memory stick è aperta sul computer.|La memory stick está abierta en el ordenador.|La memory stick est ouverte sur l’ordinateur.|Der Memory Stick ist am Computer geöffnet.|O memory stick está aberto no computador.|Карта памяти открыта на компьютере.|记忆棒已在电脑上打开。|メモリースティックがPCで開いています。
+F_ROW:440|Eject it there, then press @ to stop.|Espellila da lì, poi premi @ per uscire.|Expúlsala allí y pulsa @ para salir.|Éjectez-la là-bas, puis appuyez sur @ pour quitter.|Dort auswerfen, dann @ zum Beenden drücken.|Ejete por lá e aperte @ para sair.|Извлеките её там и нажмите @ для выхода.|在电脑上弹出后，按 @ 退出。|PCで取り出してから @ で終了します。
+F_TITLE:440|Connecting...|Collegamento...|Conectando...|Connexion...|Verbinde...|Conectando...|Подключение...|正在连接...|接続中...
+F_ROW:440|The computer is opening the memory stick.|Il computer sta aprendo la memory stick.|El ordenador está abriendo la memory stick.|L’ordinateur ouvre la memory stick.|Der Computer öffnet den Memory Stick.|O computador está abrindo o memory stick.|Компьютер открывает карту памяти.|电脑正在打开记忆棒。|PCがメモリースティックを開いています。
+F_TITLE:440|USB mode is on|Modalità USB attiva|Modo USB activado|Mode USB activé|USB-Modus ist an|Modo USB ligado|Режим USB включён|USB 模式已开启|USBモード：オン
+F_ROW:440|Connect the PSP to your computer with a USB cable.|Collega la PSP al computer con un cavo USB.|Conecta la PSP al ordenador con un cable USB.|Reliez la PSP à l’ordinateur avec un câble USB.|Verbinde die PSP per USB-Kabel mit dem Computer.|Conecte o PSP ao computador com um cabo USB.|Подключите PSP к компьютеру кабелем USB.|请用 USB 线将 PSP 连接到电脑。|USBケーブルでPSPとPCを接続してください。
+F_ROW:440|To stop, press @.|Per uscire premi @.|Para salir pulsa @.|Pour quitter, appuyez sur @.|Zum Beenden @ drücken.|Para sair, aperte @.|Для выхода нажмите @.|按 @ 退出。|@ で終了します。
+F_PILL:122|Debug mode is on|Modalità debug attiva|Modo debug activado|Mode debug activé|Debug-Modus an|Modo debug ligado|Режим отладки вкл.|调试模式已开启|デバッグモード：オン
+F_HINT:160|Stop USB mode|Ferma la modalità USB|Detener el modo USB|Arrêter le mode USB|USB-Modus beenden|Parar o modo USB|Остановить режим USB|停止 USB 模式|USBモードを終了
+# --- quick menu and PS button
+F_NAME:260|Turn the PSP off?|Spegnere la PSP?|¿Apagar la PSP?|Éteindre la PSP ?|PSP ausschalten?|Desligar o PSP?|Выключить PSP?|关闭 PSP？|PSPの電源を切りますか？
+DLG|Your settings are already saved.|Le impostazioni sono già salvate.|Los ajustes ya están guardados.|Vos réglages sont déjà enregistrés.|Die Einstellungen sind schon gespeichert.|Os ajustes já estão salvos.|Настройки уже сохранены.|设置已保存。|設定は保存済みです。
+F_PILL:62|Power off|Spegni|Apagar|Éteindre|Aus|Desligar|Выключить|关机|電源オフ
+F_PILL:62|Sleep|Standby|Reposo|Veille|Standby|Repouso|Сон|待机|スリープ
+F_PILL:62|USB|USB|USB|USB|USB|USB|USB|USB|USB
+F_PILL:62|Sony menu|Menu Sony|Menú Sony|Menu Sony|Sony-Menü|Menu Sony|Меню Sony|索尼菜单|ソニー
+F_ROW:150|Sony's menu|Menu Sony|Menú de Sony|Menu Sony|Sony-Menü|Menu da Sony|Меню Sony|索尼菜单|ソニーのメニュー
+F_META:80|Wi-Fi on|Wi-Fi attivo|Wi-Fi activo|Wi-Fi activé|WLAN an|Wi-Fi ligado|Wi-Fi вкл.|Wi-Fi 开|Wi-Fi オン
+F_META:80|Wi-Fi off|Wi-Fi spento|Wi-Fi apagado|Wi-Fi coupé|WLAN aus|Wi-Fi desligado|Wi-Fi выкл.|Wi-Fi 关|Wi-Fi オフ
+F_ROW:150|Play %s|Avvia %s|Jugar a %s|Jouer à %s|%s spielen|Jogar %s|Играть: %s|启动 %s|%sをプレイ
+F_ROW:150|Pause music|Pausa musica|Pausar música|Musique en pause|Musik anhalten|Pausar música|Пауза музыки|暂停音乐|音楽を停止
+F_ROW:150|Play music|Riproduci musica|Poner música|Lancer la musique|Musik abspielen|Tocar música|Включить музыку|播放音乐|音楽を再生
+F_ROW:250|Battery %d%%|Batteria %d%%|Batería %d%%|Batterie %d%%|Akku %d%%|Bateria %d%%|Батарея %d%%|电池 %d%%|バッテリー %d%%
+F_ROW:250|Battery %d%% · charging|Batteria %d%% · in carica|Batería %d%% · cargando|Batterie %d%% · en charge|Akku %d%% · lädt|Bateria %d%% · carregando|Батарея %d%% · зарядка|电池 %d%% · 充电中|バッテリー %d%% · 充電中
+F_STATUS:40|Mute|Muto|Mudo|Muet|Stumm|Mudo|Тихо|静音|消音
+F_NAME:260|Open Sony's menu?|Aprire il menu Sony?|¿Abrir el menú de Sony?|Ouvrir le menu Sony ?|Sony-Menü öffnen?|Abrir o menu da Sony?|Открыть меню Sony?|打开索尼菜单？|ソニーのメニューを開きますか？
+F_BTN:118|Open Sony's menu|Apri menu Sony|Abrir menú Sony|Ouvrir|Sony-Menü öffnen|Abrir menu Sony|Открыть меню|打开索尼菜单|開く
+DLG|{O} closes. To come back, choose\nGame, then Custom Launcher.|{O} si chiude. Per tornare scegli Gioco, poi Custom Launcher.|{O} se cierra. Para volver elige Juego y luego Custom Launcher.|{O} se ferme. Pour revenir, choisissez Jeu, puis Custom Launcher.|{O} schließt sich. Zurück geht es über Spiel, dann Custom Launcher.|{O} fecha. Para voltar escolha Jogo e depois Custom Launcher.|{O} закроется. Чтобы вернуться, выберите «Игра», затем Custom Launcher.|{O} 将关闭。要返回，请选择“游戏”，再选 Custom Launcher。|{O}を閉じます。戻るにはゲーム、Custom Launcherの順に選びます。
+F_TOAST:448|{O} is the home screen. START, then Sony's menu, to leave.|{O} è la schermata iniziale. Per uscire: START, poi Menu Sony.|{O} es la pantalla de inicio. Para salir: START y Menú de Sony.|{O} est l’écran d’accueil. Pour sortir : START, puis Menu Sony.|{O} ist der Startbildschirm. Verlassen: START, dann Sony-Menü.|{O} é a tela inicial. Para sair: START e Menu da Sony.|{O} — главный экран. Выход: START, затем «Меню Sony».|{O} 是主屏幕。要离开请按 START，再选索尼菜单。|{O}はホーム画面です。終了はSTART、ソニーのメニュー。
+F_TOAST:448|File not found: %s|File non trovato: %s|No se encontró: %s|Fichier introuvable : %s|Datei nicht gefunden: %s|Arquivo não encontrado: %s|Файл не найден: %s|未找到文件：%s|ファイルがありません：%s
+F_TOAST:448|Launch failed: 0x%08X (apitype 0x%X)|Avvio non riuscito: 0x%08X (apitype 0x%X)|No se pudo abrir: 0x%08X (apitype 0x%X)|Échec du lancement : 0x%08X (apitype 0x%X)|Start fehlgeschlagen: 0x%08X (apitype 0x%X)|Falha ao abrir: 0x%08X (apitype 0x%X)|Не запустилось: 0x%08X (apitype 0x%X)|启动失败：0x%08X (apitype 0x%X)|起動できません：0x%08X (apitype 0x%X)
+# --- updates
+F_ROW:450|You have %s.|Hai %s.|Tienes %s.|Vous avez %s.|Installiert: %s.|Você tem %s.|Установлена %s.|当前版本：%s。|現在のバージョン：%s
+F_TITLE:450|Ready for an update|Pronto per aggiornare|Listo para actualizar|Prêt pour la mise à jour|Bereit für ein Update|Pronto para atualizar|Готово к обновлению|准备更新|アップデートの準備完了
+F_ROW:452|Connect the USB cable, then start.|Collega il cavo USB, poi inizia.|Conecta el cable USB y empieza.|Branchez le câble USB, puis commencez.|USB-Kabel anschließen, dann starten.|Conecte o cabo USB e comece.|Подключите кабель USB и начните.|连接 USB 线，然后开始。|USBケーブルをつないで開始してください。
+F_TITLE:450|Connected, system isolated|Collegata, sistema isolato|Conectada, sistema aislado|Connectée, système isolé|Verbunden, System getrennt|Conectado, sistema isolado|Подключено, система изолирована|已连接，系统已隔离|接続中、システムは待機中
+F_TITLE:450|Waiting for the computer|In attesa del computer|Esperando al ordenador|En attente de l’ordinateur|Warte auf den Computer|Esperando o computador|Ожидание компьютера|正在等待电脑|PCを待っています
+F_ROW:452|{O} isn't using the memory stick now.|Ora {O} non usa la memory stick.|Ahora {O} no usa la memory stick.|{O} n’utilise plus la memory stick.|{O} nutzt den Memory Stick jetzt nicht.|Agora o {O} não usa o memory stick.|Сейчас {O} не использует карту памяти.|{O} 现在没有使用记忆棒。|{O}は今メモリースティックを使っていません。
+F_ROW:452|Copy the update, eject on the computer, then continue.|Copia l'aggiornamento, espelli dal computer, poi continua.|Copia la actualización, expulsa en el ordenador y continúa.|Copiez la mise à jour, éjectez, puis continuez.|Update kopieren, am Computer auswerfen, dann weiter.|Copie a atualização, ejete no computador e continue.|Скопируйте обновление, извлеките карту и продолжите.|复制更新文件，在电脑上弹出，然后继续。|アップデートをコピーし、PCで取り出してから続けてください。
+F_ROW:452|Connect the USB cable.|Collega il cavo USB.|Conecta el cable USB.|Branchez le câble USB.|USB-Kabel anschließen.|Conecte o cabo USB.|Подключите кабель USB.|请连接 USB 线。|USBケーブルをつないでください。
+F_TITLE:450|Checking the update|Controllo l'aggiornamento|Comprobando|Vérification|Update wird geprüft|Verificando|Проверка обновления|正在检查更新|アップデートを確認中
+F_ROW:452|Every file is compared with its fingerprint.|Ogni file viene confrontato con la sua impronta.|Cada archivo se compara con su huella.|Chaque fichier est comparé à son empreinte.|Jede Datei wird mit ihrem Prüfwert verglichen.|Cada arquivo é comparado com sua impressão digital.|Каждый файл сверяется с контрольной суммой.|正在逐个校验文件。|すべてのファイルを照合しています。
+F_ROW:452|{O} %s is complete and undamaged.|{O} %s è completo e integro.|{O} %s está completo y sin daños.|{O} %s est complet et intact.|{O} %s ist vollständig und unbeschädigt.|{O} %s está completo e íntegro.|{O} %s: всё цело, без повреждений.|{O} %s 完整无损。|{O} %sに問題はありません。
+F_TITLE:450|Update ready|Aggiornamento pronto|Actualización lista|Mise à jour prête|Update bereit|Atualização pronta|Обновление готово|更新已就绪|準備ができました
+F_ROW:452|Installing takes a few seconds.|L'installazione dura pochi secondi.|La instalación dura unos segundos.|L’installation prend quelques secondes.|Die Installation dauert wenige Sekunden.|A instalação leva alguns segundos.|Установка займёт несколько секунд.|安装只需几秒钟。|インストールは数秒で終わります。
+F_TITLE:450|Installing {O} %s|Installo {O} %s|Instalando {O} %s|Installation de {O} %s|{O} %s wird installiert|Instalando {O} %s|Установка {O} %s|正在安装 {O} %s|{O} %sをインストール中
+F_ROW:452|Copying the new files...|Copio i nuovi file...|Copiando los archivos nuevos...|Copie des nouveaux fichiers...|Neue Dateien werden kopiert...|Copiando os arquivos novos...|Копирование новых файлов...|正在复制新文件...|新しいファイルをコピー中...
+F_ROW:452|Reading them back from the memory stick...|Li rileggo dalla memory stick...|Volviendo a leerlos de la memory stick...|Relecture depuis la memory stick...|Vom Memory Stick zurücklesen...|Lendo de volta do memory stick...|Проверка чтением с карты памяти...|正在从记忆棒读回校验...|読み直して確認中...
+F_ROW:452|Switching over...|Passo alla nuova versione...|Cambiando de versión...|Changement de version...|Umschalten...|Trocando de versão...|Переключение...|正在切换...|切り替え中...
+F_ROW:452|Don't turn off the PSP.|Non spegnere la PSP.|No apagues la PSP.|N’éteignez pas la PSP.|Die PSP nicht ausschalten.|Não desligue o PSP.|Не выключайте PSP.|请勿关闭 PSP。|PSPの電源を切らないでください。
+F_ROW:452|{O} %s is installed.|{O} %s è installato.|{O} %s está instalado.|{O} %s est installé.|{O} %s ist installiert.|{O} %s está instalado.|{O} %s установлена.|{O} %s 已安装。|{O} %sをインストールしました。
+F_TITLE:450|All done|Tutto fatto|Todo listo|C’est fait|Fertig|Tudo pronto|Готово|完成|完了
+F_ROW:452|The previous version is kept, just in case.|La versione precedente resta da parte, per sicurezza.|La versión anterior se conserva, por si acaso.|La version précédente est gardée, au cas où.|Die frühere Version bleibt zur Sicherheit erhalten.|A versão anterior fica guardada, por garantia.|Прошлая версия сохранена на всякий случай.|已保留上一版本，以防万一。|前のバージョンも残してあります。
+F_TITLE:450|Previous version restored|Versione precedente ripristinata|Versión anterior restaurada|Version précédente rétablie|Frühere Version ist zurück|Versão anterior restaurada|Прошлая версия возвращена|已恢复上一版本|前のバージョンに戻しました
+F_ROW:452|Restart to use it.|Riavvia per usarla.|Reinicia para usarla.|Redémarrez pour l’utiliser.|Zum Verwenden neu starten.|Reinicie para usá-la.|Перезапустите, чтобы пользоваться ею.|重启后生效。|再起動すると使えます。
+F_TITLE:450|Not installed|Non installato|No instalada|Non installée|Nicht installiert|Não instalada|Не установлено|未安装|インストールできません
+F_NAME:260|Go back to the previous version?|Tornare alla versione precedente?|¿Volver a la versión anterior?|Revenir à la version précédente ?|Zur früheren Version zurück?|Voltar à versão anterior?|Вернуть прошлую версию?|恢复到上一版本？|前のバージョンに戻しますか？
+DLG|The version in use now is kept, so you\ncan switch again.|La versione in uso resta da parte: potrai tornarci quando vuoi.|La versión actual se conserva: podrás volver a ella.|La version actuelle est gardée : vous pourrez y revenir.|Die jetzige Version bleibt erhalten, du kannst wieder wechseln.|A versão atual fica guardada: dá para voltar a ela.|Нынешняя версия сохранится, можно будет вернуться.|当前版本会保留，可以再换回来。|今のバージョンも残るので、また戻せます。
+F_ROW:452|No update was found on the memory stick.|Nessun aggiornamento sulla memory stick.|No hay ninguna actualización en la memory stick.|Aucune mise à jour sur la memory stick.|Kein Update auf dem Memory Stick gefunden.|Nenhuma atualização no memory stick.|На карте памяти нет обновления.|记忆棒上未找到更新。|アップデートが見つかりません。
+F_ROW:452|The update's list of files isn't valid.|L'elenco dei file dell'aggiornamento non è valido.|La lista de archivos de la actualización no es válida.|La liste des fichiers de la mise à jour est invalide.|Die Dateiliste des Updates ist ungültig.|A lista de arquivos da atualização é inválida.|Список файлов обновления неверен.|更新的文件列表无效。|ファイル一覧が正しくありません。
+F_ROW:452|The update isn't complete.|L'aggiornamento non è completo.|La actualización no está completa.|La mise à jour est incomplète.|Das Update ist unvollständig.|A atualização está incompleta.|Обновление неполное.|更新不完整。|アップデートが不完全です。
+TWO|A file of the update is missing or cut short. Nothing was changed.|Un file dell'aggiornamento manca o è incompleto. Tutto resta com'era.|Falta un archivo o está cortado. No se cambió nada.|Un fichier manque ou est tronqué. Rien n’a été modifié.|Eine Update-Datei fehlt oder ist zu kurz. Nichts wurde geändert.|Um arquivo falta ou está cortado. Nada foi alterado.|Файл обновления отсутствует или обрезан. Ничего не изменено.|更新文件缺失或不完整。未做任何更改。|ファイルが足りないか途中で切れています。何も変更していません。
+TWO|A file of the update is damaged. Nothing was changed.|Un file dell'aggiornamento è rovinato. Tutto resta com'era.|Un archivo está dañado. No se cambió nada.|Un fichier est abîmé. Rien n’a été modifié.|Eine Update-Datei ist beschädigt. Nichts wurde geändert.|Um arquivo está danificado. Nada foi alterado.|Файл обновления повреждён. Ничего не изменено.|更新文件已损坏。未做任何更改。|ファイルが壊れています。何も変更していません。
+F_TOAST:448|Charge the PSP first: at least 15% battery.|Prima carica la PSP: serve almeno il 15% di batteria.|Carga antes la PSP: al menos 15% de batería.|Chargez d’abord la PSP : au moins 15% de batterie.|Erst die PSP laden: mindestens 15% Akku.|Carregue o PSP antes: pelo menos 15% de bateria.|Сначала зарядите PSP: нужно хотя бы 15%.|请先充电：电量至少 15%。|先に充電してください：15%以上必要です。
+F_TOAST:448|There isn't enough free space on the memory stick.|Sulla memory stick non c'è abbastanza spazio.|No hay espacio suficiente en la memory stick.|Pas assez de place sur la memory stick.|Zu wenig Platz auf dem Memory Stick.|Não há espaço suficiente no memory stick.|На карте памяти не хватает места.|记忆棒空间不足。|空き容量が足りません。
+TWO|A file couldn't be written. The old version is untouched.|Impossibile scrivere un file. La vecchia versione è intatta.|No se pudo escribir un archivo. La versión anterior sigue intacta.|Un fichier n’a pas pu être écrit. L’ancienne version est intacte.|Eine Datei ließ sich nicht schreiben. Die alte Version ist unberührt.|Não foi possível gravar um arquivo. A versão antiga está intacta.|Не удалось записать файл. Старая версия цела.|无法写入文件。旧版本未受影响。|ファイルを書き込めません。前のバージョンは無事です。
+TWO|The memory stick didn't keep a file correctly. The old version is untouched.|La memory stick non ha salvato bene un file. La vecchia versione è intatta.|La memory stick no guardó bien un archivo. La versión anterior sigue intacta.|La memory stick a mal enregistré un fichier. L’ancienne version est intacte.|Der Memory Stick hat eine Datei falsch gespeichert. Die alte Version ist unberührt.|O memory stick não gravou bem um arquivo. A versão antiga está intacta.|Карта записала файл с ошибкой. Старая версия цела.|记忆棒未能正确保存文件。旧版本未受影响。|ファイルが正しく保存されませんでした。前のバージョンは無事です。
+TWO|The files couldn't be swapped. The old version is back.|Impossibile sostituire i file. È tornata la vecchia versione.|No se pudieron cambiar los archivos. Ha vuelto la versión anterior.|Les fichiers n’ont pas pu être échangés. L’ancienne version est revenue.|Die Dateien ließen sich nicht tauschen. Die alte Version ist zurück.|Não foi possível trocar os arquivos. A versão antiga voltou.|Не удалось заменить файлы. Возвращена старая версия.|无法替换文件。已恢复旧版本。|ファイルを入れ替えられません。前のバージョンに戻しました。
+TWO|Not every file could be restored. See LAUNCH.TXT.|Non tutti i file sono stati ripristinati. Vedi LAUNCH.TXT.|No se restauraron todos los archivos. Mira LAUNCH.TXT.|Certains fichiers n’ont pas été rétablis. Voir LAUNCH.TXT.|Nicht alle Dateien sind zurück. Siehe LAUNCH.TXT.|Nem todos os arquivos voltaram. Veja LAUNCH.TXT.|Восстановлены не все файлы. Подробнее: LAUNCH.TXT.|部分文件未能恢复。请查看 LAUNCH.TXT。|一部のファイルを戻せません。LAUNCH.TXTを見てください。
+F_TOAST:448|Turn the PSP off and on to finish.|Spegni e riaccendi la PSP per finire.|Apaga y enciende la PSP para terminar.|Éteignez et rallumez la PSP pour terminer.|PSP aus- und wieder einschalten.|Desligue e ligue o PSP para terminar.|Выключите и включите PSP, чтобы закончить.|请关闭再打开 PSP 以完成。|PSPの電源を入れ直してください。
+F_TOAST:448|USB didn't start. The code is in LAUNCH.TXT.|L'USB non è partito. Il codice è in LAUNCH.TXT.|El USB no se inició. El código está en LAUNCH.TXT.|L’USB n’a pas démarré. Le code est dans LAUNCH.TXT.|USB startet nicht. Der Code steht in LAUNCH.TXT.|O USB não iniciou. O código está em LAUNCH.TXT.|USB не запустился. Код записан в LAUNCH.TXT.|USB 未能启动。代码见 LAUNCH.TXT。|USBを開始できません。コードはLAUNCH.TXTにあります。
+# --- the panel inside games (plugin): PLUG
+PLUG|charging|in carica|cargando|en charge|lädt|carregando|зарядка|充电中|充電中
+PLUG|Back to game|Torna al gioco|Volver al juego|Retour au jeu|Zurück zum Spiel|Voltar ao jogo|Вернуться в игру|返回游戏|ゲームに戻る
+PLUG|Quit to {O}|Esci a {O}|Salir a {O}|Quitter vers {O}|Zu {O} beenden|Sair para {O}|Выйти в {O}|退出到 {O}|{O}に戻る
+# --- power saving
+F_TITLE:300|Power saving|Risparmio energetico|Ahorro de energía|Économie d’énergie|Energiesparen|Economia de energia|Энергосбережение|省电模式|省電力モード
+F_ROW:150|Now|Adesso|Ahora|Maintenant|Jetzt|Agora|Сейчас|当前|現在
+F_ROW:150|Turned on|Attivo|Activo|Actif|Aktiv|Ativo|Включено|已开启|オン
+F_ROW:200|Turns on by itself|Si attiva da solo|Se activa solo|S’active tout seul|Automatisch an|Liga sozinho|Включается само|自动开启|自動でオン
+F_ROW:150|Under %d%%|Sotto il %d%%|Por debajo del %d%%|Sous %d%%|Unter %d%%|Abaixo de %d%%|Ниже %d%%|低于 %d%%|%d%%未満
+F_ROW:150|Never|Mai|Nunca|Jamais|Nie|Nunca|Никогда|从不|しない
+F_ROW:200|Screen brightness|Luminosità schermo|Brillo de pantalla|Luminosité de l’écran|Bildschirmhelligkeit|Brilho da tela|Яркость экрана|屏幕亮度|画面の明るさ
+F_ROW:200|CPU speed in menus|Velocità CPU nei menu|Ritmo CPU en los menús|Vitesse CPU, menus|CPU-Takt in Menüs|Ritmo CPU nos menus|Частота CPU в меню|菜单 CPU 速度|メニューのCPU速度
+F_ROW:200|CPU speed in games|Velocità CPU nei giochi|Ritmo CPU en juegos|Vitesse CPU, jeux|CPU-Takt in Spielen|Ritmo CPU nos jogos|Частота CPU в играх|游戏 CPU 速度|ゲームのCPU速度
+F_PILL:72|As is|Invariata|Sin cambios|Inchangée|Unverändert|Sem mudar|Как есть|不变|そのまま
+F_PILL:60|Low|Bassa|Bajo|Faible|Niedrig|Baixo|Низкая|低|低め
+F_PILL:60|Lowest|Minima|Mínimo|Minimale|Minimal|Mínimo|Минимум|最低|最小
+F_ROW:442|The PS button panel has this switch too, also inside a game.|C'è anche nel pannello del tasto PS, pure dentro i giochi.|También está en el panel del botón PS, incluso en los juegos.|Aussi dans le panneau de la touche PS, même en jeu.|Auch im Menü der PS-Taste, sogar im Spiel.|Também está no painel do botão PS, até nos jogos.|Есть и в панели кнопки PS, даже во время игры.|PS 键面板中也有此开关，游戏中同样可用。|PSボタンのパネルにもあり、ゲーム中も使えます。
+F_ROW:442|It turns off again when you charge the PSP.|Si disattiva di nuovo quando carichi la PSP.|Se desactiva de nuevo al cargar la PSP.|Se désactive quand vous chargez la PSP.|Geht beim Laden der PSP wieder aus.|Desliga de novo ao carregar o PSP.|Выключается, когда PSP заряжается.|给 PSP 充电时会自动关闭。|PSPを充電するとオフに戻ります。
+F_ROW:442|A darker screen saves battery. Your own level comes back afterwards.|Schermo più scuro, più batteria. Poi torna il tuo livello.|Pantalla más oscura, más batería. Luego vuelve tu nivel.|Écran plus sombre, plus d’autonomie. Votre niveau revient ensuite.|Dunkler spart Akku. Danach gilt wieder deine Helligkeit.|Tela mais escura, mais bateria. Depois volta o seu nível.|Темнее экран — дольше заряд. Потом вернётся ваш уровень.|屏幕调暗更省电，之后恢复原来的亮度。|暗くすると長持ちします。後で元の明るさに戻ります。
+F_ROW:442|Slower uses less battery. Menus may take a little longer to load.|Più lenta consuma meno, ma i menu caricano un po' più piano.|Más lento gasta menos, pero los menús tardan algo más.|Plus lent consomme moins, mais les menus chargent moins vite.|Langsamer spart Akku, aber Menüs laden etwas länger.|Mais lento gasta menos, mas os menus demoram um pouco mais.|Медленнее — экономнее, но меню грузятся чуть дольше.|速度越低越省电，但菜单加载会稍慢。|遅いほど省電力ですが、メニューの読み込みが少し遅くなります。
+F_ROW:442|Heavy games may run slower. If you notice it, choose As is.|I giochi pesanti possono rallentare: in quel caso, Invariata.|Los juegos pesados pueden ir lentos: si pasa, Sin cambios.|Les gros jeux peuvent ralentir : dans ce cas, Inchangée.|Große Spiele können ruckeln: dann Unverändert wählen.|Jogos pesados podem ficar lentos: nesse caso, Sem mudar.|Тяжёлые игры могут тормозить: тогда выберите «Как есть».|大型游戏可能变慢，如有影响请选“不变”。|重いゲームは遅くなることがあります。その時は「そのまま」に。
+F_TOAST:448|Battery under %d%%: power saving is on.|Batteria sotto il %d%%: risparmio energetico attivo.|Batería por debajo del %d%%: ahorro de energía activo.|Batterie sous %d%% : économie d’énergie activée.|Akku unter %d%%: Energiesparen ist an.|Bateria abaixo de %d%%: economia de energia ativa.|Заряд ниже %d%%: энергосбережение включено.|电量低于 %d%%：已开启省电模式。|バッテリー%d%%未満：省電力モードをオンにしました。
+F_ROW:200|Overclock|Overclock|Overclock|Overclock|Overclock|Overclock|Разгон|超频|オーバークロック
+F_TOAST:448|Games will run at 333 MHz.|I giochi andranno a 333 MHz.|Los juegos irán a 333 MHz.|Les jeux tourneront à 333 MHz.|Spiele laufen mit 333 MHz.|Os jogos vão rodar a 333 MHz.|Игры будут работать на 333 МГц.|游戏将以 333 MHz 运行。|ゲームは333 MHzで動作します。
+F_TOAST:448|Games will run at the speed they ask for.|I giochi andranno alla loro velocità normale.|Los juegos irán a su velocidad normal.|Les jeux tourneront à leur vitesse normale.|Spiele laufen mit ihrem normalen Takt.|Os jogos vão rodar na velocidade normal.|Игры будут работать на обычной частоте.|游戏将以正常速度运行。|ゲームは通常の速度で動作します。
+F_ROW:200|Automatic tests|Test automatici|Pruebas automáticas|Tests automatiques|Automatische Tests|Testes automáticos|Автотесты|自动测试|自動テスト
+F_TOAST:448|There is a test on the card. Automatic tests are off in Settings.|C'è un test sulla scheda, ma i test automatici sono spenti.|Hay una prueba en la tarjeta, pero están desactivadas.|Un test est sur la carte, mais les tests sont désactivés.|Test auf der Karte, aber automatische Tests sind aus.|Há um teste no cartão, mas os testes estão desligados.|На карте есть тест, но автотесты выключены.|卡上有测试，但自动测试已关闭。|カードにテストがありますが、自動テストはオフです。
+DLG|The name or its folders are too long to work on here.|Il nome, con le sue cartelle, è troppo lungo per lavorarci da qui.|El nombre, con sus carpetas, es demasiado largo para usarlo aquí.|Le nom, avec ses dossiers, est trop long pour être utilisé ici.|Der Name ist mit seinen Ordnern zu lang, um ihn hier zu bearbeiten.|O nome, com as suas pastas, é longo demais para usar aqui.|Имя вместе с папками слишком длинное, чтобы работать с ним здесь.|名称连同文件夹过长，无法在此操作。|名前とフォルダーが長すぎるため、ここでは操作できません。

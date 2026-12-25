@@ -1,0 +1,19 @@
+﻿OrbitOS 1.2
+Data: 24 dicembre 2026
+
+
+CORREZIONI
+- Dopo la modalità USB, OrbitOS cerca test e aggiornamenti per 10 secondi.
+  Prima controllava una volta sola e poteva non vedere un file appena copiato.
+
+MODIFICHE
+- Il registro annota cosa trova OrbitOS all'uscita dalla modalità USB, con gli eventuali errori.
+
+VERIFICATO SULLA CONSOLE
+- Aggiornamento dalla 1.1 alla 1.2 comandato dal PC, con riavvio automatico e ritorno in modalità USB: 53 secondi.
+
+LIMITI NOTI
+- La carica USB parte, ma a volte in ritardo: nel frattempo la batteria può scendere.
+- Dopo la modalità USB può comparire l'avviso di Windows "Analizzare e correggere" (corretto nella 1.3).
+- I test funzionano solo nei menu di OrbitOS, non dentro i giochi.
+- In GBAdhoc il tasto PS mostra ancora la schermata Sony.

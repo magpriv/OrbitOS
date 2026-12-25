@@ -1,0 +1,23 @@
+﻿OrbitOS 1.1
+Data: 24 dicembre 2026
+
+
+NOVITÀ
+- Schermata di avvio animata: la luna disegna l'orbita, il pianeta si accende e appare il nome.
+  - Dura circa 3 secondi e si salta con un tasto.
+  - Non parte quando esci da un gioco.
+  - Si spegne da Settings > Start-up animation.
+- Modalità debug, accesa insieme alla modalità USB:
+  - il PC lascia un test sulla scheda e la PSP lo esegue da sola;
+  - il test preme i tasti, salva schermate e misura velocità, memoria e batteria;
+  - alla fine la PSP torna in modalità USB con i risultati;
+  - SELECT ferma il test.
+
+MODIFICHE
+- Se il computer si scollega, la modalità USB si chiude da sola.
+- All'uscita dalla modalità USB, se c'è un aggiornamento sulla scheda si apre la schermata Updates.
+- Il registro annota lo stato del collegamento USB.
+
+LIMITI NOTI
+- All'uscita dalla modalità USB un test appena copiato può non essere visto (corretto nella 1.2).
+- I test funzionano solo nei menu di OrbitOS, non dentro i giochi.

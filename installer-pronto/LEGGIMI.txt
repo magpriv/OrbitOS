@@ -1,0 +1,28 @@
+﻿INSTALLARE ORBITOS SU UNA PSP
+
+COSA SERVE
+- Una PSP con ARK-4 già installato. L'installer lo controlla e, se manca, te lo dice.
+- Una memory stick con almeno 20 MB liberi e la batteria sopra il 15%.
+
+COME SI FA
+1. Collega la PSP al PC (Impostazioni > Connessione USB).
+2. Copia la cartella "OrbitInstaller" in PSP\GAME sulla memory stick.
+3. Scollega la PSP e apri Gioco > Memory Stick > OrbitOS Installer.
+4. Se vuoi che la PSP si accenda in OrbitOS lascia acceso l'interruttore, poi premi X.
+5. Alla fine premi X per aprire OrbitOS.
+Finita l'installazione puoi cancellare la cartella OrbitInstaller dalla PSP.
+
+SCEGLIERE LA VERSIONE
+Dentro "OrbitInstaller" c'è la cartella "OrbitOS 1.8". Per un'altra versione, prendi la sua
+cartella intera da "OrbitOS - Versioni" e mettila lì, al posto della 1.8 o insieme.
+Se ce n'è più di una, l'installer ti fa scegliere.
+
+SE QUALCOSA VA STORTO
+- Se la PSP si spegne durante l'installazione: riapri l'installer e rifallo.
+  L'installer lo ritrovi in Gioco > Memory Stick o, se la PSP parte in OrbitOS, tra i giochi.
+- Per tornare al menu Sony: OrbitOS > Impostazioni > Schermata iniziale > Sony.
+- Se non parte più: spegni del tutto, tieni premuto R e accendi, poi
+  Custom Firmware Settings > Autoboot Launcher > Disabled.
+
+L'installer scrive solo sulla memory stick, mai nella memoria interna della PSP.
+Il menu originale di ARK viene conservato (VBOOT.ARK.PBP).

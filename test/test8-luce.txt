@@ -1,0 +1,47 @@
+wait 5000
+note home
+info
+note metto 0
+bright 0
+info
+wait 1500
+info
+note metto 1
+bright 1
+info
+wait 1500
+info
+note metto 2
+bright 2
+info
+wait 1500
+info
+note metto 3
+bright 3
+info
+wait 1500
+info
+note metto 0
+bright 0
+info
+wait 1500
+info
+note metto 3
+bright 3
+info
+wait 1500
+info
+press right
+wait 1500
+note home giochi
+info
+press right
+press right
+press right
+press right
+press right
+press cross
+wait 2000
+note impostazioni
+info
+note fine

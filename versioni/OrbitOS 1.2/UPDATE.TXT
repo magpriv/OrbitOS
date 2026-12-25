@@ -1,0 +1,4 @@
+orbitos-update 1
+version 1.2
+file 6229d4eb3c85d6c92d6dddd44c54887e59e126b9 1596728 EBOOT.PBP
+file 6b7e9b12f5d332411ff0cfeb4e01bcb69e20b6e4 18674 orbithome.prx

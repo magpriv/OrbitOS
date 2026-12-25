@@ -1,0 +1,57 @@
+# primo test sulla console
+note inizio
+wait 1500
+info
+shot 01_home
+press right
+wait 700
+shot 02_home_giochi
+press cross
+wait 1500
+shot 03_giochi
+info
+press circle
+wait 500
+press home
+wait 600
+shot 04_tasto_ps
+press home
+wait 400
+press start
+wait 600
+shot 05_menu_rapido
+press circle
+wait 400
+press right
+press right
+press right
+press right
+press right
+wait 700
+shot 06_home_fine
+press cross
+wait 600
+shot 07_impostazioni
+press down
+press down
+press down
+press down
+press down
+press down
+press down
+press down
+press down
+press down
+wait 500
+shot 08_impostazioni_fine
+press down
+press cross
+wait 600
+shot 09_informazioni
+info
+press circle
+wait 300
+press circle
+wait 1000
+info
+note fine
