@@ -33,7 +33,7 @@ void powerLoad(void){
   sceIoRemove(p);
  }
  // Overclock lives in ARK's own settings; "oc" in ours only tells the plugin what they said when the game started.
- ocOn=arkGet("overclock")==1;if(oc>=0&&oc!=ocOn&&arkSet("overclock",oc)==0)ocOn=oc;
+ ocOn=arkOcGet()==1;if(oc>=0&&oc!=ocOn&&arkOcSet(oc)==0)ocOn=oc;
  stateSet("oc",ocOn);
  ps.manual=stateGet("psave",0)==1;ps.muted=stateGet("psmute",0)==1;ps.old=stateGet("psold",-1);
  ps.pct=stateGet("pspct",PS_PCT_DEF);if(ps.pct<0||ps.pct>90)ps.pct=PS_PCT_DEF;
@@ -41,7 +41,7 @@ void powerLoad(void){
  ps.menuCpu=stateGet("psmenu",PS_MENU_DEF);if(ps.menuCpu<0||ps.menuCpu>2)ps.menuCpu=PS_MENU_DEF;
  ps.gameCpu=stateGet("psgame",0)==1;
 }
-int ocToggle(void){int r=arkSet("overclock",!ocOn);if(r<0)return r;ocOn=!ocOn;stateSet("oc",ocOn);return 0;}
+int ocToggle(void){int r=arkOcSet(!ocOn);if(r<0)return r;ocOn=!ocOn;stateSet("oc",ocOn);return 0;}
 void powerApply(void){psaveBright(&ps,psOn,kernBright,kernBrightSet);cpu(psOn);keep();}
 void powerTick(void){
  static int first=1;

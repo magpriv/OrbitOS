@@ -7,6 +7,10 @@
 #include <ctype.h>
 #include "arkcfg.h"
 #include "launch.h"
+#include "vendor/ark/ark_api.h"
+#include <kubridge.h>
+
+unsigned sctrlHENFindFunction(const char*mod,const char*lib,unsigned nid);
 
 static char fTxt[160],fNew[160],fBak[160];
 static char arkDir[128]="ms0:/PSP/SAVEDATA/ARK_01234";
@@ -96,6 +100,27 @@ int arkSet(const char*name,int on){
  free(o);
  if(!exists(fTxt))arkCfgRecover();
  snprintf(line,sizeof line,"ark settings: %s -> %s: %s (%d)",name,val,r?"FAILED, file left as it was":"done",r);logLine(line);
+ return r;
+}
+// Which ARK this is (4 or 5, 0: none) and its configuration. ARK-4 gives it to anyone who asks; ARK-5 moved the
+// function to a library of its own (ArkCtrl), so there it is looked up and called, as ARK's own updater does.
+int arkConfig(ARKConfig*c){
+ memset(c,0,sizeof*c);sctrlArkGetConfig(c);if(c->magic==ARK_CONFIG_MAGIC)return 4;
+ static ARKConfig k __attribute__((aligned(64)));memset(&k,0,sizeof k);memset(c,0,sizeof*c);
+ unsigned a=sctrlHENFindFunction("SystemControl","ArkCtrl",0xB00B1E55);
+ if(a>>24!=0x88||a&3)return 0;
+ struct KernelCallArg g;memset(&g,0,sizeof g);g.arg1=(unsigned)&k;
+ if(kuKernelCall((void*)a,&g)<0||k.magic!=ARK_CONFIG_MAGIC)return 0;
+ *c=k;return 5;
+}
+// Games at 333 MHz: "overclock" in ARK-4. ARK-5 still reads that name but writes "cpuclock:333" itself.
+#define OC5 "cpuclock:333"
+static int hasLine(const char*name){int len,o,v;char*b=readAll(fTxt,&len);if(!b)return 0;int r=findValue(b,len,name,&o,&v);free(b);return r;}
+int arkOcGet(void){int a=arkGet("overclock");return a<0?a:a==1||arkGet(OC5)==1;}
+int arkOcSet(int on){
+ if(on)return arkSet(hasLine(OC5)?OC5:"overclock",1);
+ int r=0;if(arkGet(OC5)==1)r=arkSet(OC5,0);
+ if(r>=0&&(arkGet("overclock")==1||!hasLine(OC5)))r=arkSet("overclock",0);
  return r;
 }
 int arkLauncherGet(void){return arkGet("launcher");}

@@ -15,8 +15,9 @@
 #define C_INK RGB(245,245,247)      // #F5F5F7
 #define C_SEC RGB(166,170,179)      // #A6AAB3
 #define C_TER RGB(127,132,142)      // #7F848E
-#define C_AMBER RGB(255,180,84)     // #FFB454, the one accent
-#define C_ONAMB RGB(29,20,4)        // #1D1404
+#define C_AMBER accent              // the one accent: amber #FFB454 unless another colour was chosen (Settings)
+#define C_ONAMB accentInk           // text and icons on it
+extern unsigned accent,accentInk;
 #define C_DARK RGB(13,14,17)
 #define C_DIM RGBA(9,11,15,168)     // background option 1: rgba(9,11,15,.66) over the art
 #define C_GLASS RGBA(0,0,0,107)     // cards and bottom strip: rgba(0,0,0,.42)

@@ -13,6 +13,7 @@
 #include "fs.h"
 #include "sys.h"
 #include "music.h"
+#include "state.h"
 #include "build/font.h"
 
 typedef struct{char path[192];unsigned long long size;u64 mtime;unsigned dur;char thumb[192];}Media;
@@ -66,7 +67,9 @@ static void pplace(int snap){
  if(snap)animSet(&pscroll,s);else animTo(&pscroll,s,FOCUS_MS);
  boxTo(&pring,18+(pfocus%COLS)*(CW+4),62+row*PITCH-(int)s,CW,CH,8,snap);
 }
-void photosEnter(void){if(pfocus>=nPhotos)pfocus=0;pplace(1);}
+static int pick,pickNext;   // choosing the Home picture for Settings
+void photosPick(void){pickNext=1;go(SCR_PHOTOS);}
+void photosEnter(void){pick=pickNext;pickNext=0;if(pfocus>=nPhotos)pfocus=0;pplace(1);}
 // A picture cropped to fill a box (thumbnails), or a flat box while it loads / if it can't be read.
 static void thumbCover(const char*p,int x,int y,int w,int h,float r,int prio,int ic){
  const Tex*t=p[0]?imgGet(p,IMG_FILE,128,prio):NULL;
@@ -81,6 +84,15 @@ void photosFrame(int nav,unsigned pressed){
  if(nav&NAV_UP&&pfocus>=COLS){pfocus-=COLS;m=1;}
  if(nav&NAV_DOWN){if(pfocus+COLS<nPhotos){pfocus+=COLS;m=1;}else if(pfocus/COLS<(nPhotos-1)/COLS){pfocus=nPhotos-1;m=1;}}
  if(m){pplace(0);sfx(SFX_MOVE);}
+ if(pick&&(pressed&PSP_CTRL_CIRCLE||(pressed&PSP_CTRL_CROSS&&nPhotos))){
+  if(pressed&PSP_CTRL_CROSS){sfx(SFX_OK);stateSetWall(photos[pfocus].path);toast(T("This photo is now behind the Home screen."),2500);}else sfx(SFX_BACK);
+  go(SCR_SETTINGS);return;
+ }
+ int isWall=nPhotos&&!strcmp(stateWall(),photos[pfocus].path);
+ if(!pick&&nPhotos&&pressed&PSP_CTRL_TRIANGLE){
+  sfx(SFX_OK);stateSetWall(isWall?"":photos[pfocus].path);isWall=!isWall;
+  toast(isWall?T("This photo is now behind the Home screen."):T("Home picture removed."),2500);
+ }
  if(pressed&PSP_CTRL_CROSS){sfx(SFX_OK);if(nPhotos){viewerOpen(NULL,photos[pfocus].path,SCR_PHOTOS);return;}usbEnter(SCR_PHOTOS);return;}
  if(pressed&PSP_CTRL_CIRCLE){sfx(SFX_BACK);go(SCR_HOME);return;}
  groundFlat();statusBar();pageTitle(T("Photos"));
@@ -103,8 +115,10 @@ void photosFrame(int nav,unsigned pressed){
  gfxClip(0,0,SCR_W,SCR_H);
  // keep the ring inside the visible band
  focusRing(&pring,0,0);
- Hint h[]={{'x',T("View")},{'o',T("Back")}};
- bottomStrip(h,2);
+ Hint h[3];int n=0;h[n++]=(Hint){'x',pick?T("Choose"):T("View")};
+ if(!pick)h[n++]=(Hint){'t',isWall?T("Remove"):T("Background")};
+ h[n++]=(Hint){'o',T("Back")};
+ bottomStrip(h,n);
 }
 
 // ---- viewer ----

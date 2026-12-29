@@ -13,14 +13,14 @@ build/
 /installer/*.prx
 
 # Font: da aggiungere a mano (vedi README)
-fonts/
+/fonts/*.ttf
 
 # Librerie di ARK-4: da aggiungere a mano (vedi README)
 *.a
 
 # Copie di lavoro e contenuti della PSP
 /pronto/
-/test/risultati-*/
+/test/risultati-*
 punto-ripristino*/
 backup-psp*/
 *.iso

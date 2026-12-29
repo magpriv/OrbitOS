@@ -1,0 +1,11 @@
+# il pannello dentro un gioco: avvia l'ultimo gioco; il plugin di prova fa il resto
+wait 1200
+press left
+press left
+press left
+press left
+press left
+press left
+press left
+press cross
+wait 20000

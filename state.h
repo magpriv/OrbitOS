@@ -12,6 +12,12 @@ void stateLaunch(const char*game);      // just before a launch: last played + p
 void stateUndoLaunch(void);             // the launch failed: put things back as they were
 const char*stateLast(void);             // path of the last played game, "" if none
 unsigned statePlayed(const char*game,unsigned*lastStart);  // total seconds played (0 if never)
+// For the statistics: the i-th game ever started from here (NULL: no more), and the seconds played today, yesterday...
+const char*stateGame(int i,unsigned*total);
+void stateWeek(unsigned out[7]);
+// The picture behind the Home screen: its path, "" if none.
+const char*stateWall(void);
+void stateSetWall(const char*path);
 // Launcher settings (M3), kept in the same file as key=value lines; stateSet saves at once.
 int stateGet(const char*key,int def);
 void stateSet(const char*key,int v);

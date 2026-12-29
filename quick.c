@@ -66,11 +66,11 @@ void quickFrame(int nav,unsigned pressed){
  text(F_META,x+16,32,14,s,C_SEC,0,0);
  text(F_META,x+w-16,32,14,st.wlanOn?T("Wi-Fi on"):T("Wi-Fi off"),C_SEC,2,0);
  rect(x+16,51,w-32,1,RGB(42,45,52));
- rrect(x+8,(int)(animVal(&rowY)+.5f),w-16,21,7,C_INK);
+ int by=(int)(animVal(&rowY)+.5f);
+ for(int f=0;f<2;f++){if(f&&!focusBar(x+8,by,w-16,21,7,0,SCR_H))break;
  for(int i=0;i<n;i++){
-  int y=rowTop(i),f=i==focus;
-  if(f)y=(int)(animVal(&rowY)+.5f);
-  if(i>0&&(items[i]==Q_USB||items[i]==Q_SLEEP))rect(x+16,rowTop(i)-3,w-32,1,RGB(42,45,52));
+  int y=rowTop(i);if(f&&(y>=by+21||y+21<=by))continue;
+  if(!f&&i>0&&(items[i]==Q_USB||items[i]==Q_SLEEP))rect(x+16,rowTop(i)-3,w-32,1,RGB(42,45,52));
   unsigned ink=f?C_DARK:(items[i]==Q_OFF?RGB(255,138,138):C_INK),sec=f?RGB(70,74,82):C_SEC;
   char l[200];const char*v="";int ic=0;
   switch(items[i]){
@@ -86,7 +86,8 @@ void quickFrame(int nav,unsigned pressed){
   icon(ic,x+18+(13-iconW(ic))/2,y+11-iconH(ic)/2,f?C_DARK:items[i]==Q_OFF?RGB(255,138,138):RGB(200,203,210));
   text(F_ROW,x+40,y+2,18,l,ink,0,v[0]?110:w-56);
   if(v[0])text(F_ROW,x+w-18,y+2,18,v,sec,2,0);
- }
+ }}
+ gfxClip(0,0,SCR_W,SCR_H);
  // hints
  int hy=248;btnGlyph('x',x+16,hy+2,13,RGBA(255,255,255,31),C_PS_X);
  int hx=x+16+13+5;hx+=text(F_HINT,hx,hy,16,T("Choose"),C_SEC,0,0)+12;

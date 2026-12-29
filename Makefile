@@ -3,7 +3,7 @@
 NAME = OrbitOS
 TARGET = $(NAME)
 OBJS = main.o gfx.o ui.o home.o games.o art.o scan.o launch.o sys.o state.o \
-       arkcfg.o fs.o img.o id3.o music.o osk.o files.o musicscr.o media.o settings.o quick.o kern.o ps.o update.o debug.o boot.o lang.o power.o
+       arkcfg.o fs.o img.o id3.o music.o osk.o files.o musicscr.o media.o settings.o quick.o kern.o ps.o update.o debug.o boot.o lang.o power.o stats.o backup.o
 BUILD_PRX = 1
 PSP_FW_VERSION = 660
 INCDIR =
@@ -35,6 +35,9 @@ games.o: games.c app.h ui.h art.h build/font.h
 kern.o: kern.c kern.h
 main.o update.o debug.o boot.o settings.o: kern.h update.h debug.h boot.h
 power.o main.o ps.o quick.o settings.o debug.o: power.h plugin/psave.h app.h kern.h state.h
+settings.o: plugin/accent.h
+backup.o main.o games.o settings.o: backup.h
+stats.o backup.o: state.h sys.h
 main.o: main.c app.h ui.h art.h launch.h scan.h sys.h state.h
 art.o: art.c art.h scan.h gfx.h
 scan.o: scan.c scan.h

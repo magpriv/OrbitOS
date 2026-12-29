@@ -24,20 +24,31 @@
 #include "state.h"
 #include "update.h"
 #include "power.h"
+#include "backup.h"
+#include "plugin/accent.h"
 #include "build/font.h"
 
 int showFps,cpuMhz=333;
+#define X(r,g,b,R,G,B) RGB(r,g,b),
+static const unsigned accCol[ACC_N]={ACCENTS(X)};
+#undef X
+#define X(r,g,b,R,G,B) RGB(R,G,B),
+static const unsigned accInk[ACC_N]={ACCENTS(X)};
+#undef X
+static const char*const accName[ACC_N]={"Orange","Blue","Green","Purple","Red"};
+unsigned accent=RGB(255,180,84),accentInk=RGB(29,20,4);static int accI;
+void accentSet(int i){if(i<0||i>=ACC_N)i=0;accI=i;accent=accCol[i];accentInk=accInk[i];}
 void settingsApply(void){
- langInit();
+ langInit();accentSet(stateGet("accent",0));
  clock12=stateGet("clock12",0);sfxOn=stateGet("sounds",1);dimLevel=stateGet("dim",1);
  showFps=stateGet("fps",0);cpuMhz=stateGet("cpu",333)==222?222:333;
  chargeOn=stateGet("charge",1);
  musicShuffle=0;musicSetRepeat(stateGet("repeat",0));
 }
 
-enum{R_LANG,R_CLOCK,R_SOUND,R_DIM,R_CPU,R_POWER,R_HOME,R_USB,R_CHARGE,R_WIFI,R_FPS,R_BOOT,R_UPDATE,R_TEST,R_ABOUT,NROWS};
-static const char*const label[NROWS]={"Language","Clock","Button sounds","Background","CPU speed","Power saving","Home screen","USB mode","Charge over USB","Wi-Fi","Frame meter","Start-up animation","Updates","Automatic tests","About"};
-static const int rowIcon[NROWS]={IC_GLOBE_13,IC_CLOCK_13,IC_SPEAKERHIGH_13,IC_DROP_13,IC_CPU_13,IC_BATT_13,IC_HOUSE_13,IC_USB_13,IC_BOLT_9,IC_WIFIHIGH_14,IC_GAUGE_13,IC_FILMSLATE_12,IC_CPU_13,IC_FILETEXT_12,IC_INFO_13};
+enum{R_LANG,R_CLOCK,R_SOUND,R_COLOR,R_DIM,R_WALL,R_CPU,R_POWER,R_SAVES,R_HOME,R_USB,R_CHARGE,R_WIFI,R_FPS,R_BOOT,R_UPDATE,R_TEST,R_ABOUT,NROWS};
+static const char*const label[NROWS]={"Language","Clock","Button sounds","Colour","Background","Home picture","CPU speed","Power saving","Saved games","Home screen","USB mode","Charge over USB","Wi-Fi","Frame meter","Start-up animation","Updates","Automatic tests","About"};
+static const int rowIcon[NROWS]={IC_GLOBE_13,IC_CLOCK_13,IC_SPEAKERHIGH_13,-1,IC_DROP_13,IC_IMAGE_12,IC_CPU_13,IC_BATT_13,IC_SIMCARD_12,IC_HOUSE_13,IC_USB_13,IC_BOLT_9,IC_WIFIHIGH_14,IC_GAUGE_13,IC_FILMSLATE_12,IC_CPU_13,IC_FILETEXT_12,IC_INFO_13};
 static const char*const segClock[]={"24-hour","12-hour"},*const segDim[]={"Light","Medium","Dark"},*const segCpu[]={"222 MHz","333 MHz"},*const segHome[]={"Sony","" WORDMARK};
 static int homeLine;   // ARK's launcher line as read when Settings opened: 1 on, 0 off, <0 unreadable
 void homeSetLine(int on);
@@ -49,7 +60,11 @@ static void place(int snap){
  if(focus*RH<s)s=focus*RH;if(focus*RH>s+6*RH)s=(focus-6)*RH;if(s<0)s=0;
  if(snap){animSet(&scrollA,s);animSet(&rowY,RTOP+focus*RH-s);}else{animTo(&scrollA,s,FOCUS_MS);animTo(&rowY,RTOP+focus*RH-s,FOCUS_MS);}
 }
-void settingsEnter(void){homeLine=arkLauncherGet();place(1);}
+static int arkMajor=4;
+void settingsEnter(void){homeLine=arkLauncherGet();{ARKConfig c;int v=arkConfig(&c);if(v)arkMajor=v;}place(1);}
+static int opens(int f){return f==R_ABOUT||f==R_UPDATE||f==R_POWER||f==R_SAVES||f==R_WALL;}   // rows that lead somewhere else
+static void colorChosen(int i){accentSet(i);stateSet("accent",i);}
+static void wallChosen(int i){if(i==0)photosPick();else if(i==1){stateSetWall("");toast(T("Home picture removed."),2000);}}
 static void langChosen(int l){langSet(l);}
 static void change(int dir){
  switch(focus){
@@ -58,13 +73,16 @@ static void change(int dir){
    break;
   case R_CLOCK:clock12=dir>0?1:dir<0?0:!clock12;stateSet("clock12",clock12);break;
   case R_SOUND:sfxOn=dir>0?1:dir<0?0:!sfxOn;stateSet("sounds",sfxOn);break;
+  case R_COLOR:if(dir)colorChosen((accI+dir+ACC_N)%ACC_N);else{sheetOpen("Colour",accName,accCol,ACC_N,colorChosen);sheetFocus(accI);}break;
+  case R_WALL:if(!dir){static const char*const o[]={"Choose a photo","Remove"};if(stateWall()[0])sheetOpen("Home picture",o,NULL,2,wallChosen);else photosPick();}break;
+  case R_SAVES:if(!dir)backupOpen(SCR_SETTINGS);break;
   case R_DIM:dimLevel+=dir?dir:1;if(!dir&&dimLevel>2)dimLevel=0;if(dimLevel<0)dimLevel=0;if(dimLevel>2)dimLevel=2;stateSet("dim",dimLevel);break;
   case R_CPU:cpuMhz=dir>0?333:dir<0?222:(cpuMhz==333?222:333);stateSet("cpu",cpuMhz);powerApply();break;
   case R_HOME:{  // which menu the PSP starts in and games quit to: ARK's launcher line
    int want=dir>0?1:dir<0?0:homeLine!=1;
    if(want==(homeLine==1))break;
    if(homeLine<0){toast(T("ARK's settings file wasn't found on the memory stick."),2500);break;}
-   if(want&&!asLauncher){dlgOpen(T(WORDMARK " isn't installed as the home screen"),T("That is done once from the computer.\nThen this switch turns it on and off."),T("OK"),NULL,0,0,NULL);break;}
+   if(want&&!asLauncher){dlgOpen(T(WORDMARK " isn't set as the home screen"),T("That is done once from the computer.\nThen this switch turns it on and off."),T("OK"),NULL,0,0,NULL);break;}
    if(arkLauncherSet(want)<0){toast(T("Couldn't change ARK's settings. Nothing was changed."),3000);break;}
    homeLine=want;homeSetLine(want);stateSet("home",want);
    toast(want?T("Games now quit to " WORDMARK ", and the PSP starts here."):T("From the next quit or restart: Sony's menu."),3000);
@@ -83,25 +101,30 @@ static void change(int dir){
 void settingsFrame(int nav,unsigned pressed){
  if(nav&NAV_UP&&focus>0){focus--;place(0);sfx(SFX_MOVE);}
  if(nav&NAV_DOWN&&focus<NROWS-1){focus++;place(0);sfx(SFX_MOVE);}
- if(nav&(NAV_LEFT|NAV_RIGHT)&&focus!=R_ABOUT&&focus!=R_UPDATE&&focus!=R_POWER&&focus!=R_WIFI&&focus!=R_USB){change(nav&NAV_RIGHT?1:-1);sfx(SFX_MOVE);}
+ if(nav&(NAV_LEFT|NAV_RIGHT)&&!opens(focus)&&focus!=R_WIFI&&focus!=R_USB){change(nav&NAV_RIGHT?1:-1);sfx(SFX_MOVE);}
  if(pressed&PSP_CTRL_CROSS){sfx(SFX_OK);change(0);if(screen!=SCR_SETTINGS)return;}
  if(pressed&PSP_CTRL_CIRCLE){sfx(SFX_BACK);go(SCR_HOME);return;}
  groundFlat();statusBar();pageTitle(T("Settings"));
  int s=(int)(animVal(&scrollA)+.5f);float fy=animVal(&rowY);
  gfxClip(0,RTOP-3,SCR_W,238);
- rrect(12,(int)(fy+.5f),456,24,8,C_INK);
+ int by=(int)(fy+.5f);
+ for(int f=0;f<2;f++){if(f&&!focusBar(12,by,456,24,8,RTOP-3,238))break;
  for(int i=0;i<NROWS;i++){
-  int y=RTOP+i*RH-s;if(y>240||y<RTOP-RH)continue;
-  int f=i==focus,yc=y+12;
-  if(f)y=(int)(fy+.5f),yc=y+12;
+  int y=RTOP+i*RH-s;if(y>240||y<RTOP-RH||(f&&(y>=by+24||y+24<=by)))continue;
+  int yc=y+12;
   unsigned ink=f?C_DARK:C_INK,sec=f?RGB(70,74,82):C_SEC;
-  icon(rowIcon[i],21+(13-iconW(rowIcon[i]))/2,yc-iconH(rowIcon[i])/2,f?C_DARK:RGB(200,203,210));
+  if(i==R_COLOR)rrect(22,yc-6,12,12,6,C_AMBER);
+  else icon(rowIcon[i],21+(13-iconW(rowIcon[i]))/2,yc-iconH(rowIcon[i])/2,f?C_DARK:RGB(200,203,210));
   text(F_ROW,46,y+3,18,T(label[i]),ink,0,0);
-  if(!f&&i<NROWS-1&&i+1!=focus)rect(48,y+24,414,1,RGB(34,37,43));
+  if(!f&&i<NROWS-1&&i!=focus&&i+1!=focus)rect(48,y+24,414,1,RGB(34,37,43));
   char v[96];
   switch(i){
    case R_LANG:{int tw=text(F_ROW,450,y+3,18,langName(lang),f?C_DARK:C_INK,2,0);
     icon(IC_CARETRIGHT_9,455,yc-5,sec);icon(IC_CARETLEFT_8,450-tw-13,yc-4,sec);break;}
+   case R_COLOR:{int tw=text(F_ROW,450,y+3,18,T(accName[accI]),ink,2,0);
+    icon(IC_CARETRIGHT_9,455,yc-5,sec);icon(IC_CARETLEFT_8,450-tw-13,yc-4,sec);break;}
+   case R_WALL:{const char*p=strrchr(stateWall(),'/');text(F_ROW,450,y+3,18,p?p+1:T("No picture"),sec,2,180);icon(IC_CARETRIGHT_9,455,yc-5,sec);break;}
+   case R_SAVES:icon(IC_CARETRIGHT_9,455,yc-5,sec);break;
    case R_CLOCK:uiSegmented(462,yc,segClock,2,clock12,f);break;
    case R_SOUND:uiSwitch(462,yc,sfxOn);break;
    case R_DIM:uiSegmented(462,yc,segDim,3,dimLevel,f);break;
@@ -116,15 +139,15 @@ void settingsFrame(int nav,unsigned pressed){
    case R_POWER:if(psOn)strcpy(v,T("Turned on"));else if(ps.pct)snprintf(v,sizeof v,T("Under %d%%"),ps.pct);else v[0]=0;
     text(F_ROW,450,y+3,18,v,sec,2,0);icon(IC_CARETRIGHT_9,455,yc-5,sec);break;
    case R_UPDATE:icon(IC_CARETRIGHT_9,455,yc-5,sec);break;
-   case R_ABOUT:snprintf(v,sizeof v,T("%s on ARK-4"),WORDMARK " " APP_VERSION);text(F_ROW,450,y+3,18,v,sec,2,0);
+   case R_ABOUT:snprintf(v,sizeof v,T("%s on ARK-%d"),WORDMARK " " APP_VERSION,arkMajor);text(F_ROW,450,y+3,18,v,sec,2,0);
     icon(IC_CARETRIGHT_9,455,yc-5,sec);break;
   }
- }
+ }}
  gfxClip(0,0,SCR_W,SCR_H);
  Hint h[3];int n=0;
- if(focus==R_ABOUT||focus==R_UPDATE||focus==R_POWER){h[n++]=(Hint){'x',T("Open")};}
+ if(opens(focus)){h[n++]=(Hint){'x',T("Open")};}
  else if(focus==R_USB){h[n++]=(Hint){'x',T("Turn on")};}
- else if(focus==R_LANG){h[n++]=(Hint){'<',T("Change")};h[n++]=(Hint){'x',T("List")};}
+ else if(focus==R_LANG||focus==R_COLOR){h[n++]=(Hint){'<',T("Change")};h[n++]=(Hint){'x',T("List")};}
  else if(focus!=R_WIFI){h[n++]=(Hint){'<',T("Change")};}
  h[n++]=(Hint){'o',T("Back")};
  bottomStrip(h,n);
@@ -138,7 +161,7 @@ void powerEnter(void){pf=0;animSet(&pY,PTOP);}
 static int step(int v,int dir,int n){v+=dir?dir:1;return v>=n?(dir?n-1:0):v<0?0:v;}
 void powerFrame(int nav,unsigned pressed){
  static const char*const lab[NW]={"Now","Turns on by itself","Screen brightness","CPU speed in menus","CPU speed in games"};
- static const char*const tip[NW]={"The PS button panel has this switch too, also inside a game.","It turns off again when you charge the PSP.","A darker screen saves battery. Your own level comes back afterwards.","Slower uses less battery. Menus may take a little longer to load.","Heavy games may run slower. If you notice it, choose As is."};
+ static const char*const tip[NW]={"The PS button panel has this switch too, also inside a game.","It turns off again when you charge the PSP.","A darker screen saves battery. Your own level comes back later.","Slower uses less battery. Menus may take a little longer to load.","Heavy games may run slower. If you notice it, choose As is."};
  static const char*const sb[]={"As is","Low","Lowest"},*const sm[]={"As is","222 MHz","133 MHz"};
  static const int ics[NW]={IC_BATT_13,IC_CLOCK_13,IC_DROP_13,IC_CPU_13,IC_GAMECONTROLLER_12};
  int f0=pf;if(nav&NAV_UP&&pf>0)pf--;if(nav&NAV_DOWN&&pf<NW-1)pf++;
@@ -156,12 +179,13 @@ void powerFrame(int nav,unsigned pressed){
  }
  if(pressed&PSP_CTRL_CIRCLE){sfx(SFX_BACK);screen=SCR_SETTINGS;return;}
  groundFlat();statusBar();pageTitle(T("Power saving"));
- rrect(12,(int)(animVal(&pY)+.5f),456,26,8,C_INK);
+ int by=(int)(animVal(&pY)+.5f);
+ for(int f=0;f<2;f++){if(f&&!focusBar(12,by,456,26,8,0,SCR_H))break;
  for(int i=0;i<NW;i++){
-  int f=i==pf,y=f?(int)(animVal(&pY)+.5f):PTOP+i*28,yc=y+13;unsigned sec=f?RGB(70,74,82):C_SEC;char v[64];
+  int y=PTOP+i*28,yc=y+13;if(f&&(y>=by+26||y+26<=by))continue;unsigned sec=f?RGB(70,74,82):C_SEC;char v[64];
   icon(ics[i],21+(13-iconW(ics[i]))/2,yc-iconH(ics[i])/2,f?C_DARK:RGB(200,203,210));
   text(F_ROW,46,y+4,18,T(lab[i]),f?C_DARK:C_INK,0,0);
-  if(!f&&i<NW-1&&i+1!=pf)rect(48,y+27,414,1,RGB(34,37,43));
+  if(!f&&i<NW-1&&i!=pf&&i+1!=pf)rect(48,y+27,414,1,RGB(34,37,43));
   if(i==W_NOW)uiSwitch(462,yc,psOn);
   else if(i==W_AUTO){
    if(ps.pct)snprintf(v,sizeof v,T("Under %d%%"),ps.pct);else strcpy(v,T("Never"));
@@ -169,7 +193,8 @@ void powerFrame(int nav,unsigned pressed){
   else if(i==W_BRIGHT)uiSegmented(462,yc,sb,3,ps.bright,f);
   else if(i==W_MENU)uiSegmented(462,yc,sm,3,ps.menuCpu,f);
   else uiSegmented(462,yc,sm,2,ps.gameCpu,f);
- }
+ }}
+ gfxClip(0,0,SCR_W,SCR_H);
  text(F_ROW,20,PTOP+NW*28+8,18,T(tip[pf]),C_SEC,0,442);
  Hint h[]={{'<',T("Change")},{'o',T("Back")}};bottomStrip(h,2);
 }
@@ -181,11 +206,11 @@ void aboutFrame(int nav,unsigned pressed){
  groundFlat();statusBar();pageTitle(T("About"));
  char v[8][160];const char*lab[8]={"Launcher","Custom firmware","System software","Memory Stick","Battery","Processor","Library",""};
  snprintf(v[0],160,WORDMARK " " APP_VERSION);
- ARKConfig c;memset(&c,0,sizeof c);sctrlArkGetConfig(&c);
+ ARKConfig c;int av=arkConfig(&c);
  int hv=sctrlHENGetVersion();
- if(c.magic==ARK_CONFIG_MAGIC)snprintf(v[1],160,"ARK-4 (%s) \xc2\xb7 HEN %d",c.exploit_id,hv);else snprintf(v[1],160,"%s",T("ARK not found"));
+ if(av)snprintf(v[1],160,"ARK-%d (%s) \xc2\xb7 HEN %d",av,c.exploit_id,hv);else snprintf(v[1],160,"%s",T("ARK not found"));
  int dv=sceKernelDevkitVersion();snprintf(v[2],160,"%d.%d%d",dv>>24&0xF,dv>>16&0xFF,dv>>8&0xFF);
- {char a[24],b[24];fmtSize(a,sizeof a,st.freeBytes);if(storage.ready){fmtSize(b,sizeof b,storage.total);snprintf(v[3],160,T("%s free of %s"),a,b);}else snprintf(v[3],160,T("%s free"),a);}
+ {char a[24],b[24];fmtFree(a,sizeof a);if(storage.ready){fmtSize(b,sizeof b,storage.total);snprintf(v[3],160,T("%s free of %s"),a,b);}else snprintf(v[3],160,T("%s free"),a);}
  if(!st.hasBatt)snprintf(v[4],160,"%s",T("No battery"));
  else{int m=scePowerGetBatteryLifeTime();
   if(st.charging)snprintf(v[4],160,T("%d%% \xc2\xb7 charging"),st.batt);
@@ -210,6 +235,7 @@ static int modsLoaded;
 // What the storage driver reports (card opened, ejected...). Only written to the log for now.
 static SceUID evf=-1;static int evOn;static unsigned lastState,lostT0;static int wasConn;
 int usbStart(void){
+ sysFreeWait();
  char line[128];
  if(!modsLoaded){
   for(unsigned i=0;i<sizeof kmods/sizeof*kmods;i++){
@@ -295,7 +321,7 @@ void usbFrame(int nav,unsigned pressed){
  }
  groundFlat();statusBar();
  int cy=96;
- rrect(240-34,cy-34,68,68,34,connected?RGBA(255,180,84,36):C_SURF);
+ rrect(240-34,cy-34,68,68,34,connected?withAlpha(C_AMBER,.14f):C_SURF);
  icon(IC_USB_34,240-17,cy-17,connected?C_AMBER:usbOn?C_INK:C_TER);
  const char*t,*b1,*b2;
  if(!usbOn){t=T("USB mode didn't start");b1=T("The PSP's USB driver said no. The code is in LAUNCH.TXT.");b2="";}

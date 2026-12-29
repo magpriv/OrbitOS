@@ -1,6 +1,5 @@
 ﻿OrbitOS 1.8
 Data: 25 dicembre 2026
-Versione installata adesso sulla PSP
 
 
 CORREZIONI

@@ -52,8 +52,9 @@ static void targetsFor(int withItems){
   if(!strcmp(n,"EBOOT.PBP")){tg[nTg].item=i;snprintf(tg[nTg++].path,192,"%s/EBOOT.PBP",appDir);}
   else{tg[nTg].item=i;snprintf(tg[nTg++].path,192,PLUGIN_DIR "/orbithome.prx");}
  }
- // VBOOT.ARK.PBP is ARK's own menu put aside: it is there only if we are installed as the home screen.
- for(int i=0;i<(withItems?nItems:1);i++)if((!withItems||!strcmp(items[i].name,"EBOOT.PBP"))&&exists(keep)){
+ // VBOOT.ARK.PBP is ARK's own menu put aside: it is there only if we are installed as the home screen. ARK-5's updater
+ // deletes it (it clears out what it doesn't know), so running from VBOOT.PBP says the same.
+ for(int i=0;i<(withItems?nItems:1);i++)if((!withItems||!strcmp(items[i].name,"EBOOT.PBP"))&&(exists(keep)||(asLauncher&&exists(v)))){
   tg[nTg].item=i;snprintf(tg[nTg++].path,192,"%s",v);break;}
 }
 static void logSwap(const char*w,const char*p,int r){char l[260];snprintf(l,sizeof l,"update: %s %s: 0x%08X",w,p,(unsigned)r);logLine(l);}
@@ -249,15 +250,15 @@ void updateFrame(int nav,unsigned pressed){
    h[n++]=(Hint){'x',T("Start")};{static int prev;static unsigned t;if(!t||nowUs-t>2000000u){t=nowUs|1;prev=prevExists();}if(prev)h[n++]=(Hint){'t',T("Previous version")};}
    h[n++]=(Hint){'o',T("Back")};break;
   case U_USB:{int s=sceUsbGetState(),c=s&PSP_USB_CONNECTION_ESTABLISHED;
-   center(c?T("Connected, system isolated"):T("Waiting for the computer"),T(WORDMARK " isn't using the memory stick now."),c?T("Copy the update, eject on the computer, then continue."):T("Connect the USB cable."),IC_USB_34,c?C_AMBER:C_INK,c?RGBA(255,180,84,36):C_SURF);
+   center(c?T("Connected, system isolated"):T("Waiting for the computer"),T(WORDMARK " isn't using the memory stick now."),c?T("Copy the update, eject on the computer, then continue."):T("Connect the USB cable."),IC_USB_34,c?C_AMBER:C_INK,c?withAlpha(C_AMBER,.14f):C_SURF);
    h[n++]=(Hint){'o',T("Continue")};break;}
   case U_CHECK:center(T("Checking the update"),T("Every file is compared with its fingerprint."),"",IC_GAUGE_13,C_INK,C_SURF);bar();break;
   case U_READY:snprintf(a,sizeof a,T(WORDMARK " %s is complete and undamaged."),newVer);
-   center(T("Update ready"),a,T("Installing takes a few seconds."),IC_BOLT_9,C_AMBER,RGBA(255,180,84,36));h[n++]=(Hint){'x',T("Install")};h[n++]=(Hint){'o',T("Not now")};break;
+   center(T("Update ready"),a,T("Installing takes a few seconds."),IC_BOLT_9,C_AMBER,withAlpha(C_AMBER,.14f));h[n++]=(Hint){'x',T("Install")};h[n++]=(Hint){'o',T("Not now")};break;
   case U_COPY:case U_VERIFY:case U_SWAP:snprintf(a,sizeof a,T("Installing " WORDMARK " %s"),newVer);
-   center(a,st_==U_COPY?T("Copying the new files..."):st_==U_VERIFY?T("Reading them back from the memory stick..."):T("Switching over..."),T("Don't turn off the PSP."),IC_CPU_13,C_AMBER,RGBA(255,180,84,36));bar();break;
-  case U_DONE:snprintf(a,sizeof a,T(WORDMARK " %s is installed."),newVer);center(T("All done"),a,T("The previous version is kept, just in case."),IC_PS_HOME_22,C_AMBER,RGBA(255,180,84,36));h[n++]=(Hint){'x',T("Restart")};break;
-  case U_RESTORED:center(T("Previous version restored"),T("Restart to use it."),"",IC_PS_HOME_22,C_AMBER,RGBA(255,180,84,36));h[n++]=(Hint){'x',T("Restart")};break;
+   center(a,st_==U_COPY?T("Copying the new files..."):st_==U_VERIFY?T("Reading them back from the memory stick..."):T("Switching over..."),T("Don't turn off the PSP."),IC_CPU_13,C_AMBER,withAlpha(C_AMBER,.14f));bar();break;
+  case U_DONE:snprintf(a,sizeof a,T(WORDMARK " %s is installed."),newVer);center(T("All done"),a,T("The previous version is kept, just in case."),IC_PS_HOME_22,C_AMBER,withAlpha(C_AMBER,.14f));h[n++]=(Hint){'x',T("Restart")};break;
+  case U_RESTORED:center(T("Previous version restored"),T("Restart to use it."),"",IC_PS_HOME_22,C_AMBER,withAlpha(C_AMBER,.14f));h[n++]=(Hint){'x',T("Restart")};break;
   case U_FAIL:{const char*m=T(msg),*d=strstr(m,". "),*z=strstr(m,"\xe3\x80\x82");char l1[260];snprintf(l1,sizeof l1,"%s",m);  // two sentences, two lines
    if(d)l1[(d+=2)-m]=0;else if(z&&z[3])l1[(d=z+3)-m]=0;
    center(T("Not installed"),l1,d?d:"",IC_INFO_13,C_PS_O,C_SURF);h[n++]=(Hint){'x',T("OK")};break;}

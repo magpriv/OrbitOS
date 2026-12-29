@@ -140,7 +140,7 @@ static int openTrack(int i){
  dur=estimate(t.tagEnd,end);
  if(feed()<0){closeTrack();playing=0;return -1;}
  int r=sceMp3Init(h);
- if(r<0){snprintf(musicErr,sizeof musicErr,T("Not a song the PSP can play (0x%08X)"),(unsigned)r);closeTrack();playing=0;return -1;}
+ if(r<0){snprintf(musicErr,sizeof musicErr,T("The PSP can't play this (0x%08X)"),(unsigned)r);closeTrack();playing=0;return -1;}
  rate=sceMp3GetSamplingRate(h);chans=sceMp3GetMp3ChannelNum(h);if(chans<1)chans=2;
  if((int)rate!=srcRate){if(srcRate)sceAudioSRCChRelease();sceAudioSRCChReserve(OUT_N,rate,2);srcRate=rate;}
  musicErr[0]=0;
@@ -164,7 +164,7 @@ static int playerThread(SceSize a,void*b){(void)a;(void)b;
    if(outN){memset(out+outN*2,0,(OUT_N-outN)*4);sceAudioSRCOutputBlocking(PSP_AUDIO_VOLUME_MAX,out);outN=0;}
    // Songs that give no sound at all, one after another (once each at most): stop, instead of going round for ever.
    static int dud;dud=posSamples?0:dud+1;
-   if(dud&&dud>=(musicRepeat==2?1:nTracks)){dud=0;playing=0;snprintf(musicErr,sizeof musicErr,T("Not a song the PSP can play (0x%08X)"),(unsigned)bytes);continue;}
+   if(dud&&dud>=(musicRepeat==2?1:nTracks)){dud=0;playing=0;snprintf(musicErr,sizeof musicErr,T("The PSP can't play this (0x%08X)"),(unsigned)bytes);continue;}
    if(dud)sceKernelDelayThread(20000);
    int nx=musicRepeat==2?cur:nextInQueue(musicRepeat==1);
    if(nx<0){int c=cur;openTrack(c);playing=0;}  // end of the list: back to the start of this song, paused

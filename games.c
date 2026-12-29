@@ -9,6 +9,7 @@
 #include "sys.h"
 #include "build/font.h"
 #include "music.h"
+#include "backup.h"
 
 #define TOP 62
 #define GRID_X 268
@@ -46,6 +47,7 @@ static void place(int snap){
 void gamesEnter(void){filter=0;rebuild();animSet(&scrollA,0);place(1);}
 static int focusedEntry(void){return focus<0?featuredE:grid[focus];}
 
+static void more(int i){if(i==0)go(SCR_STATS);else if(i==1)backupOpen(SCR_GAMES);}
 void gamesFrame(int nav,unsigned pressed){
  int moved=0;
  if(pressed&(PSP_CTRL_LTRIGGER|PSP_CTRL_RTRIGGER)){
@@ -62,6 +64,8 @@ void gamesFrame(int nav,unsigned pressed){
  if(moved){place(0);sfx(SFX_MOVE);}
  if(pressed&PSP_CTRL_CIRCLE){sfx(SFX_BACK);go(SCR_HOME);return;}
  if(pressed&PSP_CTRL_CROSS&&focusedEntry()>=0){sfx(SFX_OK);launchGame(focusedEntry());}
+
+ if(pressed&PSP_CTRL_TRIANGLE){static const char*const o[]={"Statistics","Saved games"};sfx(SFX_OK);sheetOpen("Games",o,NULL,2,more);}
 
  int fe=focusedEntry();
  bgWant(fe);
@@ -111,6 +115,6 @@ void gamesFrame(int nav,unsigned pressed){
  }
  gfxClip(0,0,SCR_W,SCR_H);
  if(fe>=0)focusRing(&ringA,0,0);
- Hint h[]={{'x',T("Play")},{'o',T("Back")},{'L',T("Filter")}};
- bottomStrip(h,3);
+ Hint h[]={{'x',T("Play")},{'o',T("Back")},{'L',T("Filter")},{'t',T("Options")}};
+ bottomStrip(h,4);
 }

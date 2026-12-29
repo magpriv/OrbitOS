@@ -1,33 +1,33 @@
 """Bake only the letters and icons the HOME plugin uses into font.h (8-bit alpha)."""
 import sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 HERE = Path(__file__).resolve().parent; SRC = HERE.parent
-F = SRC / 'fonts'
 sys.path.insert(0, str(SRC / 'tools')); import lang_table
-WF = Path('C:/Windows/Fonts')
+from fontface import face, SPACE
 KEYS = ['Battery', 'charging', 'Back to game', 'Quit to OrbitOS', 'Mute', 'Choose', 'Power saving', 'Overclock']   # S_BATT.. in home.c
 ROW = {r[0]: r for _, r in lang_table.load()}; TX = [[ROW[k][l] for k in KEYS] for l in range(9)]
 # (font, px, spacing, which texts, other characters, Chinese font and px, Japanese font and px)
-SETS = [('Manrope-ExtraBold.ttf', 23, -.7, [], '0123456789:', None, None),
-        ('Manrope-Bold.ttf', 13, -.1, [0, 1, 2, 3, 4, 6, 7], ' %,0123456789', ('msyhbd.ttc', 13), ('YuGothB.ttc', 13)),
-        ('Manrope-Bold.ttf', 10.5, -.1, [5, 2], ' ', ('msyh.ttc', 12), ('YuGothB.ttc', 12))]
+SETS = [('Manrope-ExtraBold', 23, -.7, [], '0123456789:', None, None),
+        ('Manrope-Bold', 13, -.1, [0, 1, 2, 3, 4, 6, 7], ' %,0123456789', ('NotoSansSC-Bold', 13), ('NotoSansJP-Bold', 13)),
+        ('Manrope-Bold', 10.5, -.1, [5, 2], ' ', ('NotoSansSC-Regular', 12), ('NotoSansJP-Bold', 12))]
 data = bytearray(); out = []
 def add(im, ox=0, oy=0, adv=0):
     off = len(data); data.extend(im.tobytes()); return '{%d,%d,%d,%d,%d,%d}' % (off, im.width, im.height, ox, oy, adv)
 def one(f, big, c, track, top):
     adv = round((big.getlength(c) / 10 + track) * 4); x0, y0, x1, y1 = f.getbbox(c)
+    if c == ' ': adv = max(adv, round(SPACE * f.size * 4))
     if c == ' ' or x1 <= x0: return add(Image.new('L', (0, 0)), 0, 0, adv)
     im = Image.new('L', (x1 - x0 + 2, y1 - y0 + 2)); ImageDraw.Draw(im).text((1 - x0, 1 - y0), c, font=f, fill=255)
     return add(im, x0 - 1, y0 - 1 - top, adv)
 for name, px, track, which, extra, zh, ja in SETS:
-    f = ImageFont.truetype(str(F / name), px); big = ImageFont.truetype(str(F / name), px * 10); h = f.getbbox('H')
+    f = face(name, px); big = face(name, px * 10); h = f.getbbox('H')
     allc = set(extra) | {c for l in range(9) for k in which for c in TX[l][k]}
     chars = sorted(c for c in allc if ord(c) < 0x2E80); out.append((chars, [one(f, big, c, track, h[1]) for c in chars]))
     for l, cj in ((7, zh), (8, ja)):       # sets 3f+1 and 3f+2: Chinese and Japanese, centred on the capitals
         chars = sorted({c for k in which for c in TX[l][k] if ord(c) >= 0x2E80})
         if not chars: out.append(([], ['{0,0,0,0,0,0}'])); continue
-        g = ImageFont.truetype(str(WF / cj[0]), cj[1]); gb = ImageFont.truetype(str(WF / cj[0]), cj[1] * 10); k = g.getbbox('国')
+        g = face(cj[0], cj[1]); gb = face(cj[0], cj[1] * 10); k = g.getbbox('国')
         out.append((chars, [one(g, gb, c, 0, (k[1] + k[3]) // 2 - (h[3] - h[1]) // 2) for c in chars]))
 def drawn(kind, px):
     s = 8; m = px * s; im = Image.new('L', (m, m)); d = ImageDraw.Draw(im)

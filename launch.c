@@ -11,6 +11,7 @@
 #include <string.h>
 #include <stdio.h>
 #include "vendor/ark/ark_api.h"
+#include "arkcfg.h"
 #include "scan.h"
 #include "launch.h"
 
@@ -21,7 +22,7 @@
 #define POPS_RUNLEVEL 0x144
 // Boot config index (arkMenu include/entry.h; systemctrl_se.h MODE_*).
 #define PSN_DRIVER 0  // NP9660
-#define ISO_DRIVER 3  // Inferno
+#define ISO_DRIVER (arkVer==5?4:3)  // Inferno: ARK-5 counts one more driver before it
 #define UMD_EBOOT_BIN "disc0:/PSP_GAME/SYSDIR/EBOOT.BIN"
 
 typedef struct{SceSize size;char s_name[16];char l_name[1024];}MsPrivateDirent; // systemctrl.h pspMsPrivateDirent
@@ -50,17 +51,16 @@ void logLine(const char*s){
  sceIoClose(fd);
 }
 
-static int isEmulator;
+static int isEmulator,arkVer;
 int arkCheck(char*msg,int n){
- ARKConfig cfg;memset(&cfg,0,sizeof cfg);
- sctrlArkGetConfig(&cfg);
+ ARKConfig cfg;arkVer=arkConfig(&cfg);
  isEmulator=!strncmp(cfg.exploit_id,"PPSSPP",6);
  int ver=sctrlHENGetVersion();
  if(cfg.magic!=ARK_CONFIG_MAGIC){
   snprintf(msg,n,"ARK not found (magic 0x%08X, HEN 0x%08X)",(unsigned)cfg.magic,(unsigned)ver);
   return ARKERR_NOT_FOUND;
  }
- snprintf(msg,n,"ARK %s, %s, HEN 0x%X",cfg.exploit_id,IS_PSP((&cfg))?"PSP":"other",(unsigned)ver);
+ snprintf(msg,n,"ARK-%d %s, %s, HEN 0x%X",arkVer,cfg.exploit_id,IS_PSP((&cfg))?"PSP":"other",(unsigned)ver);
  return 0;
 }
 

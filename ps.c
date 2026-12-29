@@ -107,13 +107,15 @@ void psFrame(int nav,unsigned pressed){
  static const char*const lab[PN]={"Home","Play","USB mode","Sleep","Power off","Sony menu"};
  int ty=y+48,th=66;
  for(int i=0;i<n;i++)rrect(tileX(i),ty,TW,th,12,C_SURF2);
- if(row==0)rrect((int)(animVal(&fx)+.5f),ty,TW,th,12,C_INK);
+ int bx=(int)(animVal(&fx)+.5f);
+ for(int f=0;f<2;f++){if(f&&(row||!focusBar(bx,ty,TW,th,12,0,SCR_H)))break;
  for(int i=0;i<n;i++){
-  int k=items[i],x=tileX(i),f=row==0&&i==focus;
+  int k=items[i],x=tileX(i);if(f&&(x>=bx+TW||x+TW<=bx))continue;
   unsigned c=f?C_DARK:k==P_OFF?RGB(255,138,138):C_INK;
   icon(ic[k],x+(TW-iconW(ic[k]))/2,ty+13,c);
   text(F_PILL,x+TW/2,ty+44,14,lang&&k==P_USB?T("USB"):T(lab[k]),c,1,TW-6);
- }
+ }}
+ gfxClip(0,0,SCR_W,SCR_H);
  // volume line
  if(vol>=0){
   int vy=ty+th+8,x=tileX(0),w=tileX(n-1)+TW-x,f=row==1,offv=volMuted||vol==0;

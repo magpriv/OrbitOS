@@ -1,33 +1,28 @@
 """Bake Manrope (at the v4 sizes and weights), the Phosphor icons in assets/icons and the PSP button symbols
 into one 8-bit alpha atlas: build/font.h. Also writes build/ICON0.PNG for the XMB.
 
-Run with /usr/bin/python3 (it has Pillow).  Fonts: Manrope from ~/Library/Fonts (OFL).
+Needs Pillow. Fonts: see fontface.py (all OFL).
 """
 import sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 HERE = Path(__file__).resolve().parent
 SRC = HERE.parent
 WORDMARK = sys.argv[2] if len(sys.argv) > 2 else 'OrbitOS'  # from the Makefile's NAME
-FONTS = [SRC / 'fonts', Path.home() / 'Library/Fonts', Path('/Library/Fonts/Manrope/static')]
-def find(name):
-    for d in FONTS:
-        if (d / name).exists():
-            return str(d / name)
-    sys.exit('font not found: ' + name)
+sys.path.insert(0, str(HERE)); from fontface import face, SPACE
 
 # (name, file, px). From v4/_source/shelf.py: 23 title, 13.5 featured name, 12 tile names, 11 status,
 # 11.5 button, 10.5 hints and pills, 10 grey detail, 11 date.
-SETS = [('F_TITLE', 'Manrope-ExtraBold.ttf', 23, -.7), ('F_NAME', 'Manrope-ExtraBold.ttf', 13.5, -.15),
-        ('F_TILE', 'Manrope-ExtraBold.ttf', 12, -.15), ('F_STATUS', 'Manrope-ExtraBold.ttf', 11, -.1),
-        ('F_BTN', 'Manrope-ExtraBold.ttf', 11.5, -.1), ('F_HINT', 'Manrope-Bold.ttf', 10.5, -.1),
-        ('F_PILL', 'Manrope-ExtraBold.ttf', 10.5, -.1), ('F_META', 'Manrope-SemiBold.ttf', 10, -.1),
-        ('F_DATE', 'Manrope-SemiBold.ttf', 11, -.1), ('F_KEY', 'Manrope-ExtraBold.ttf', 9, .2),
-        ('F_TOAST', 'Manrope-Bold.ttf', 12, -.1),
+SETS = [('F_TITLE', 'Manrope-ExtraBold', 23, -.7), ('F_NAME', 'Manrope-ExtraBold', 13.5, -.15),
+        ('F_TILE', 'Manrope-ExtraBold', 12, -.15), ('F_STATUS', 'Manrope-ExtraBold', 11, -.1),
+        ('F_BTN', 'Manrope-ExtraBold', 11.5, -.1), ('F_HINT', 'Manrope-Bold', 10.5, -.1),
+        ('F_PILL', 'Manrope-ExtraBold', 10.5, -.1), ('F_META', 'Manrope-SemiBold', 10, -.1),
+        ('F_DATE', 'Manrope-SemiBold', 11, -.1), ('F_KEY', 'Manrope-ExtraBold', 9, .2),
+        ('F_TOAST', 'Manrope-Bold', 12, -.1),
         # M3: list rows and settings labels, the Music artist line, the mini-player artist, file-row names
-        ('F_ROW', 'Manrope-Bold.ttf', 13, -.1), ('F_ARTIST', 'Manrope-SemiBold.ttf', 13.5, -.1),
-        ('F_SMALL', 'Manrope-SemiBold.ttf', 9, -.05), ('F_FILE', 'Manrope-ExtraBold.ttf', 12.5, -.1)]
+        ('F_ROW', 'Manrope-Bold', 13, -.1), ('F_ARTIST', 'Manrope-SemiBold', 13.5, -.1),
+        ('F_SMALL', 'Manrope-SemiBold', 9, -.05), ('F_FILE', 'Manrope-ExtraBold', 12.5, -.1)]
 # The fourth value is CSS letter-spacing in px (from shelf.py), added to every advance.
 
 def sym(kind, px):
@@ -100,12 +95,13 @@ out.mkdir(parents=True, exist_ok=True)
 glyphs = []  # (set, code, image, xoff, yoff, adv)
 metrics = []
 for si, (_, fname, px, track) in enumerate(SETS):
-    f = ImageFont.truetype(find(fname), px)
-    f10 = ImageFont.truetype(find(fname), px * 10)  # advances measured at 10x: Pillow rounds them to whole pixels
+    f = face(fname, px)
+    f10 = face(fname, px * 10)  # advances measured at 10x: Pillow rounds them to whole pixels
     a, d = f.getmetrics(); metrics.append((a, d))
     for c in list(range(32, 127)) + [7]:
         ch = '·' if c == 7 else chr(c)
         adv = f10.getlength(ch) / 10 + track; box = f.getbbox(ch)
+        if c == 32: adv = max(adv, SPACE * px)
         if c == 32 or box[2] <= box[0]:
             glyphs.append((si, c, None, 0, 0, adv)); continue
         w, h = box[2] - box[0] + 2, box[3] - box[1] + 2
@@ -133,11 +129,11 @@ for im, k in items:
 # translations use) at three sizes. They live on extra 512x512 pages after the first atlas.
 import re
 sys.path.insert(0, str(HERE)); import lang_table
-ROWS = lang_table.load(WORDMARK); WF = Path('C:/Windows/Fonts')
+ROWS = lang_table.load(WORDMARK)
 EXT = sorted(set(range(0xA1, 0x100)) - {0xA9, 0xAD, 0xAE, 0xB7} | {0x152, 0x153, 0x178, 0x2013, 0x2014, 0x2018, 0x2019, 0x201C, 0x201D, 0x201E, 0x2026, 0x20AC, 0x2116}
              | set(range(0x410, 0x450)) | {0x401, 0x451, 0x404, 0x406, 0x407, 0x454, 0x456, 0x457, 0x490, 0x491})
 def cls(px): return 0 if px < 12 else 1 if px < 20 else 2
-CJK = {'zh': [('msyh.ttc', 12), ('msyhbd.ttc', 13), ('msyhbd.ttc', 22)], 'ja': [('YuGothB.ttc', 12), ('YuGothB.ttc', 13), ('YuGothB.ttc', 22)]}
+CJK = {'zh': [('NotoSansSC-Regular', 12), ('NotoSansSC-Bold', 13), ('NotoSansSC-Bold', 22)], 'ja': [('NotoSansJP-Bold', 12), ('NotoSansJP-Bold', 13), ('NotoSansJP-Bold', 22)]}
 big = []    # (key, image)
 extG = {}   # key -> (image, ox, oy, adv)
 def bake(key, f, f10, ch, track, oyfix=0):
@@ -147,14 +143,14 @@ def bake(key, f, f10, ch, track, oyfix=0):
     ImageDraw.Draw(im).text((1 - b[0], 1 - b[1]), ch, font=f, fill=255)
     extG[key] = (im, b[0] - 1, b[1] - 1 - oyfix, adv); big.append((key, im))
 for si, (_, fname, px, track) in enumerate(SETS):
-    f = ImageFont.truetype(find(fname), px); f10 = ImageFont.truetype(find(fname), px * 10)
+    f = face(fname, px); f10 = face(fname, px * 10)
     for c in EXT: bake(('x', si, c), f, f10, chr(c), track)
 cjkCps = {}
 for li, lg in ((7, 'zh'), (8, 'ja')):
     for ci, (fn, px) in enumerate(CJK[lg]):
         txt = ''.join(r[li] for fl, r in ROWS if fl != 'PLUG' and (ci < 2 or fl.startswith('F_TITLE'))) + lang_table.NAMES[li]
         cps = sorted({ord(ch) for ch in txt if ord(ch) >= 0x2E80}); cjkCps[lg, ci] = cps
-        f = ImageFont.truetype(str(WF / fn), px); f10 = ImageFont.truetype(str(WF / fn), px * 10)
+        f = face(fn, px); f10 = face(fn, px * 10)
         b = f.getbbox('国'); mid = (b[1] + b[3]) // 2   # stored relative to the middle of a character
         for c in cps: bake((lg, ci, c), f, f10, chr(c), 0, mid)
 big.sort(key=lambda t: -t[1].height)
@@ -211,7 +207,7 @@ for fl, r in ROWS:
             if w > int(mx): bad += 1; print('WIDE %s %s %.0f > %s: %s' % (lg, name, w, mx, p))
 print('texts that do not fit:', bad)
 with open(out / 'font.h', 'w') as o:
-    o.write('// Generated by tools/font_bake.py. Manrope (OFL), Phosphor icons (MIT), drawn button symbols.\n')
+    o.write('// Generated by tools/font_bake.py. Manrope and Noto Sans SC/JP (OFL), Phosphor icons (MIT), drawn button symbols.\n')
     o.write('#define FONT_W %d\n#define FONT_H %d\n#define FONT_SETS %d\n' % (W, H, len(SETS)))
     for si, (name, _, _, _) in enumerate(SETS):
         o.write('#define %s %d\n' % (name, si))
@@ -222,7 +218,7 @@ with open(out / 'font.h', 'w') as o:
     # Cap height per set (top of 'H' below the line top), used to centre text on things.
     caps = []
     for _, fname, px, _ in SETS:
-        b = ImageFont.truetype(find(fname), px).getbbox('H'); caps.append((b[1], b[3]))
+        b = face(fname, px).getbbox('H'); caps.append((b[1], b[3]))
     o.write('static const signed char fontCapTop[FONT_SETS]={%s};\n' % ','.join(str(t) for t, _ in caps))
     o.write('static const signed char fontCapBot[FONT_SETS]={%s};\n' % ','.join(str(b) for _, b in caps))
     o.write('static const Glyph fontGlyph[FONT_SETS][128]={\n')
@@ -251,7 +247,7 @@ with open(out / 'font.h', 'w') as o:
 # XMB icon and background for the launcher itself: flat, the wordmark, one amber bar (as the v4 boot screen).
 icon = Image.new('RGB', (144, 80), (13, 14, 17))
 dr = ImageDraw.Draw(icon)
-fb = ImageFont.truetype(find('Manrope-ExtraBold.ttf'), 26)
+fb = face('Manrope-ExtraBold', 26)
 tw = dr.textlength(WORDMARK, font=fb)
 dr.text(((144 - tw) / 2, 38), WORDMARK, font=fb, fill=(245, 245, 247))
 logo = Image.new('RGBA', (52 * 8, 34 * 8), (0, 0, 0, 0)); ld = ImageDraw.Draw(logo)

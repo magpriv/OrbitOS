@@ -1,4 +1,4 @@
-// OrbitOS Installer: puts OrbitOS on a PSP that already has ARK-4. Started from the Game menu:
+// OrbitOS Installer: puts OrbitOS on a PSP that already has ARK-4 or ARK-5. Started from the Game menu:
 //   ms0:/PSP/GAME/OrbitInstaller/EBOOT.PBP
 //   ms0:/PSP/GAME/OrbitInstaller/<any folder>/   a version: UPDATE.TXT, EBOOT.PBP, orbithome.prx (as in an update package)
 // Writes only: PSP/GAME/OrbitOS, SEPLUGINS/OrbitHome, one line in SEPLUGINS/PLUGINS.TXT, and in ARK's folder VBOOT.PBP
@@ -23,6 +23,7 @@
 PSP_MODULE_INFO("OrbitInstaller",0,1,0);
 PSP_MAIN_THREAD_ATTR(PSP_THREAD_ATTR_USER|PSP_THREAD_ATTR_VFPU);
 PSP_HEAP_SIZE_KB(1024);
+unsigned accent=RGB(255,180,84),accentInk=RGB(29,20,4);   // OrbitOS's usual orange (there: settings.c)
 
 #define APP_DIR "ms0:/PSP/GAME/OrbitOS"
 #define PLG_DIR "ms0:/SEPLUGINS/OrbitHome"
@@ -241,7 +242,7 @@ static void frame(unsigned hit){
    pageTitle(T("Installation"));const char*m=T(why),*d=strstr(m,". "),*z=strstr(m,"\xe3\x80\x82");char l1[260];snprintf(l1,sizeof l1,"%s",m);
    if(d)l1[(d+=2)-m]=0;else if(z&&z[3])l1[(d=z+3)-m]=0;
    center("Not installed",l1,d?d:"Start the installer again to finish.",IC_INFO_13,C_PS_O,C_SURF);h[n++]=(Hint){'o',"Exit"};break;}
-  case I_NOARK:pageTitle(T("Installation"));center("ARK-4 isn't on this PSP","Install ARK-4 first, then start the installer again.","",IC_INFO_13,C_PS_O,C_SURF);h[n++]=(Hint){'o',"Exit"};break;
+  case I_NOARK:pageTitle(T("Installation"));center("ARK isn't on this PSP","Install ARK first, then start the installer again.","",IC_INFO_13,C_PS_O,C_SURF);h[n++]=(Hint){'o',"Exit"};break;
   case I_NOVER:pageTitle(T("Installation"));center("No version was found","Copy a version's folder inside the installer's folder.","",IC_FOLDER_12,C_INK,C_SURF);h[n++]=(Hint){'o',"Exit"};break;
  }
  bottomStrip(h,n);toastDraw();
@@ -264,7 +265,7 @@ int main(int argc,char**argv){
  SceUID th=sceKernelCreateThread("cb",cbThread,0x11,0xFA0,0,0);if(th>=0)sceKernelStartThread(th,0,0);
  {const char*a0=argc>0&&argv[0]?argv[0]:"",*sl=strrchr(a0,'/');if(!strncasecmp(a0,"ms0:/",5)&&sl&&sl-a0<(int)sizeof dir){memcpy(dir,a0,sl-a0);dir[sl-a0]=0;}}
  langInit();gfxInit();nowUs=sceKernelGetSystemTimeLow();sysReadPower();sysReadFree();logLine("=== installer started ===");
- ARKConfig cfg;memset(&cfg,0,sizeof cfg);sctrlArkGetConfig(&cfg);int ark=cfg.magic==ARK_CONFIG_MAGIC;
+ ARKConfig cfg;int ark=arkConfig(&cfg)>0;
 #ifdef SELFTEST
  {char p[256];snprintf(p,sizeof p,"%s/NOARK.TXT",dir);ark=!exists(p);}
 #endif

@@ -179,9 +179,10 @@ static void storageCard(void){
  const Storage*s=&storage;
  unsigned long long used=s->total>s->freeB?s->total-s->freeB:0;
  if(s->ready){fmtSize(a,sizeof a,used);fmtSize(b,sizeof b,s->total);snprintf(l,sizeof l,T("%s used of %s"),a,b);}
- else{fmtSize(a,sizeof a,st.freeBytes);snprintf(l,sizeof l,T("%s free \xc2\xb7 counting..."),a);}
+ else{fmtFree(a,sizeof a);snprintf(l,sizeof l,T("%s free \xc2\xb7 counting..."),a);}
  text(F_META,x+12,y+28,14,l,C_SEC,0,w-24);
- static const unsigned col[4]={C_AMBER,RGB(191,138,72),RGB(130,98,58),RGB(127,132,142)};
+ unsigned ar=C_AMBER&255,ag=C_AMBER>>8&255,ab=C_AMBER>>16&255;   // the accent, then two darker steps of it
+ unsigned col[4]={C_AMBER,RGB((ar*18+13*7)/25,(ag*18+14*7)/25,(ab*18+17*7)/25),RGB((ar*12+13*13)/25,(ag*12+14*13)/25,(ab*12+17*13)/25),RGB(127,132,142)};
  static const char*const lab[5]={"Games","Video","Music","Other","Free"};
  unsigned long long v[5]={s->games,s->video,s->music,s->other+s->photos,s->freeB};
  int bx=x+12,by=y+48,bw=w-24;

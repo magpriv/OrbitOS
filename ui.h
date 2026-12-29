@@ -56,6 +56,9 @@ void pageTitle(const char*s);
 typedef struct{char btn;const char*label;}Hint;  // btn: 'x','o','t','s'; keys: 'L' L R, 'S' START, 'E' SELECT, '<' left/right
 void bottomStrip(const Hint*h,int n);
 int playPill(int xRight,int yCentre,const char*label);  // right-aligned; returns its width
+// The white bar that slides behind a list's texts: clips to the bar (inside y0..y1) and draws it. The caller draws the
+// rows twice, first light, then dark if this returns 1, so the texts stay where they are and only the bar moves.
+int focusBar(int x,int y,int w,int h,float r,int y0,int y1);
 void focusRing(const BoxAnim*b,int dx,int dy);
 void toast(const char*msg,int ms);
 void toastDraw(void);

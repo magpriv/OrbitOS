@@ -3,7 +3,7 @@
 #define APP_H
 #include "scan.h"
 
-#define APP_VERSION "1.8"
+#define APP_VERSION "2.0"
 // Launchable games (entries[] indices), ARK tools and this launcher left out. Sorted by title.
 extern int games[MAX_ENTRIES],nGames;
 extern int asLauncher;         // 1: started as ARK's custom launcher (ARK_01234/VBOOT.PBP), not from PSP/GAME
@@ -20,7 +20,7 @@ void rescanCard(void);         // after USB mode: games, art, music, pictures an
 
 // Navigation: bits for the directions this frame (with key repeat), and the buttons just pressed.
 enum{NAV_UP=1,NAV_DOWN=2,NAV_LEFT=4,NAV_RIGHT=8};
-enum{SCR_HOME,SCR_GAMES,SCR_FILES,SCR_MUSIC,SCR_VIDEOS,SCR_PHOTOS,SCR_VIEWER,SCR_SETTINGS,SCR_ABOUT,SCR_USB,SCR_TEXT,SCR_UPDATE,SCR_POWER};
+enum{SCR_HOME,SCR_GAMES,SCR_FILES,SCR_MUSIC,SCR_VIDEOS,SCR_PHOTOS,SCR_VIEWER,SCR_SETTINGS,SCR_ABOUT,SCR_USB,SCR_TEXT,SCR_UPDATE,SCR_POWER,SCR_STATS,SCR_BACKUP};
 extern int screen;
 void go(int scr);              // switch screen (calls its Enter)
 void homeEnter(void);   void homeFrame(int nav,unsigned pressed);
@@ -30,6 +30,8 @@ void textFrame(int nav,unsigned pressed);
 void musicEnter(void);  void musicFrame(int nav,unsigned pressed);
 void videosEnter(void); void videosFrame(int nav,unsigned pressed);
 void photosEnter(void); void photosFrame(int nav,unsigned pressed);
+void photosPick(void);   // choose the Home picture, then back to Settings
+void statsEnter(void);  void statsFrame(int nav,unsigned pressed);
 void viewerFrame(int nav,unsigned pressed);
 void settingsEnter(void);void settingsFrame(int nav,unsigned pressed);
 void aboutFrame(int nav,unsigned pressed);
@@ -56,4 +58,5 @@ void filesOpenAt(const char*dir,const char*select);
 // Settings that other screens read.
 extern int showFps,cpuMhz;
 void settingsApply(void);
+void accentSet(int i);   // one of the colours in plugin/accent.h
 #endif

@@ -112,7 +112,7 @@ static void tile(int i,int x,int g,int foc){
     if(foc)bgWantImg(p[0],IMG_FILE,tileGround[TILE_PHOTOS]);
    }else drawnTile(TILE_PHOTOS,x,foc);
    snprintf(meta,sizeof meta,pc==1?T("1 photo"):pc?T("%d photos"):T("No photos yet"),pc);break;}
-  case 5:{char sz[24];fmtSize(sz,sizeof sz,st.freeBytes);snprintf(meta,sizeof meta,T("%s free"),sz);
+  case 5:{char sz[24];fmtFree(sz,sizeof sz);snprintf(meta,sizeof meta,T("%s free"),sz);
    drawnTile(TILE_FILES,x,foc);break;}
   default:strcpy(meta,T("Sound, USB, about"));drawnTile(TILE_SETTINGS,x,foc);break;
  }
@@ -134,6 +134,8 @@ void homeFrame(int nav,unsigned pressed){
  // Background (option 1): the focused item's own art. The focused tile says what that is as it is drawn
  // (bgWant*), which the next frame's bgDraw picks up: one frame late, inside a 200 ms crossfade.
  if(focus==0)bgWant(g);
+ // A picture of one's own takes the place of all that, as long as it can be read.
+ const char*wall=stateWall();if(wall[0]&&!imgMissing(wall,IMG_FILE,480))bgWantImg(wall,IMG_FILE,C_GROUND);
  int s=(int)(animVal(&scrollA)+.5f);
  bgDraw();
  statusBar();

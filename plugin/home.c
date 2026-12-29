@@ -2,8 +2,8 @@
 // a panel drawn like OrbitOS: clock, battery, Back to game / Quit to OrbitOS, volume.
 // A kernel plugin for ARK-4 (SEPLUGINS/PLUGINS.TXT, runlevel "umd"). If anything it needs is missing it steps aside
 // and Sony's own screen stays.
-// How the picture works: only the first 272 rows' worth of 16-bit pixels of the buffer on show are used. They are
-// copied away first and copied back at the end, so the game finds its picture exactly as it was.
+// How the picture works: the panel is made in a buffer of its own while the game's picture is still on show, and then
+// the screen is pointed at it; at the end the screen is pointed back. The game's picture is only read, never written.
 #include <pspkernel.h>
 #include <pspctrl.h>
 #include <pspdisplay.h>
@@ -12,6 +12,7 @@
 #include <string.h>
 #include "font.h"
 #include "psave.h"
+#include "accent.h"
 
 #ifdef SELFTEST
 PSP_MODULE_INFO("OrbitHome",0,1,0);
@@ -20,14 +21,13 @@ PSP_MODULE_INFO("OrbitHome",0x1000,1,0);
 int sceImposeSetHomePopup(int v);
 int sceImposeGetParam(int p);
 int sceImposeSetParam(int p,int v);
-int sctrlArkExitLauncher(void);
 int sctrlKernelExitVSH(void*p);
 unsigned sctrlHENFindFunction(const char*mod,const char*lib,unsigned nid);
 #endif
 
 #define HOME 0x10000
 #define VOL_MAX 30
-#define SAVE_BYTES (512*272*2)
+#define BUF_BYTES (512*272*2)
 #define PANEL_Y 70
 
 static volatile int stopNow;static SceUID thid;
@@ -35,18 +35,23 @@ static volatile int stopNow;static SceUID thid;
 // ---- drawing: 565, straight into the buffer on show ----
 typedef unsigned short u16_;
 static volatile u16_*fb;
+static int clip0,clip1=272;              // only rows clip0..clip1-1 are drawn (see draw)
 #define RGB(r,g,b) ((r)|((g)<<8)|((b)<<16))
 #define C_SURF RGB(26,28,33)
 #define C_SURF2 RGB(42,45,52)
 #define C_INK RGB(245,245,247)
 #define C_SEC RGB(166,170,179)
 #define C_TER RGB(127,132,142)
-#define C_AMBER RGB(255,180,84)
+#define C_AMBER accent
 #define C_DARK RGB(13,14,17)
 #define C_PS_X RGB(138,184,255)
 #define C_PS_O RGB(255,138,138)
+#define X(r,g,b,R,G,B) RGB(r,g,b),
+static const unsigned accCol[ACC_N]={ACCENTS(X)};
+#undef X
+static unsigned accent=RGB(255,180,84);  // as OrbitOS's settings say
 static void px(int x,int y,unsigned c,int a){
- if((unsigned)x>=480||(unsigned)y>=272||a<=0)return;
+ if((unsigned)x>=480||y<clip0||y>=clip1||a<=0)return;
  volatile u16_*p=fb+y*512+x;
  int r=c&255,g=c>>8&255,b=c>>16&255;
  if(a<255){unsigned o=*p;int R=(o&31)*255/31,G=(o>>5&63)*255/63,B=(o>>11&31)*255/31;r=R+(r-R)*a/255;g=G+(g-G)*a/255;b=B+(b-B)*a/255;}
@@ -59,7 +64,8 @@ static int cover(int dx,int dy,int r){
  return n*255/16;
 }
 static void rrect(int x,int y,int w,int h,int r,unsigned c){
- for(int j=0;j<h;j++)for(int i=0;i<w;i++){
+ int a=y<clip0?clip0-y:0,b=y+h>clip1?clip1-y:h;
+ for(int j=a;j<b;j++)for(int i=0;i<w;i++){
   int dx=i<r?r-1-i:i>=w-r?i-(w-r):-1,dy=j<r?r-1-j:j>=h-r?j-(h-r):-1;
   px(x+i,y+j,c,dx>=0&&dy>=0?cover(dx,dy,r):255);
  }
@@ -78,6 +84,7 @@ static const Glyph*glyph(int f,int ch){
 }
 static int textW(int f,const char*s){int w=0;while(*s){const Glyph*g=glyph(f,next(&s));w+=g?g->adv4:16;}return (w+2)/4;}
 static void blit(const Glyph*g,int x,int y,unsigned c){
+ if(y>=clip1||y+g->h<=clip0)return;
  const unsigned char*d=fontData+g->off;
  for(int j=0;j<g->h;j++)for(int i=0;i<g->w;i++)px(x+i,y+j,c,*d++);
 }
@@ -114,6 +121,12 @@ static int tB=90;static int bright(void){return tB;}static void brightSet(int v)
 static void*sys(const char*mod,const char*lib,unsigned nid,unsigned nid2){
  unsigned a=sctrlHENFindFunction(mod,lib,nid);if((a>>24)!=0x88&&nid2)a=sctrlHENFindFunction(mod,lib,nid2);
  return (a>>24)==0x88&&!(a&3)?(void*)a:NULL;
+}
+// Back to the home screen. ARK-5 keeps this in a library of its own, ARK-4 with the rest: looked up, so that one plugin
+// loads on both.
+static void leave(void){
+ int(*f)(void)=sys("SystemControl","ArkCtrl",0x8476E2F1,0);if(!f)f=sys("SystemControl","SystemCtrlForKernel",0x8476E2F1,0);
+ if(f)f();else sctrlKernelExitVSH(NULL);
 }
 static int bright(void){
  static int(*f)(int*,int*);static int looked;if(!looked){looked=1;f=sys("sceDisplay_Service","sceDisplay_driver",0x31C4BAA8,0x0043973F);}
@@ -161,14 +174,13 @@ static void savingToggle(void){
  int b=scePowerGetBatteryLifePercent();psaveToggle(&ps,psOn,b);
  psOn=psaveEval(&ps,0,b,onPower());psaveBright(&ps,psOn,bright,brightSet);psNote=1;
 }
-static void draw(int first){
- char s[80],*e;
+static void scene(int first){
+ static ScePspDateTime t;static int pct,chg;char s[80],*e;
  if(first)rrect(0,PANEL_Y,480,272-PANEL_Y+16,16,C_SURF);
  else rrect(16,PANEL_Y+12,448,272-PANEL_Y-12,0,C_SURF);  // inside the rounded corners, which stay as drawn
- ScePspDateTime t;memset(&t,0,sizeof t);sceRtcGetCurrentClockLocalTime(&t);
+ if(clip0<=PANEL_Y+12){memset(&t,0,sizeof t);sceRtcGetCurrentClockLocalTime(&t);pct=scePowerGetBatteryLifePercent();chg=scePowerIsBatteryCharging()>0;}  // once per picture
  e=num(s,t.hour,2);*e++=':';num(e,t.minute,2);
  text(0,20,PANEL_Y+14,s,C_INK,0);
- int pct=scePowerGetBatteryLifePercent(),chg=scePowerIsBatteryCharging()>0;
  if(pct>=0){strcpy(s,str[lang][S_BATT]);strcat(s," ");e=num(s+strlen(s),pct,1);strcpy(e,chg?"%, ":"%");if(chg)strcat(s,str[lang][S_CHARGING]);text(1,460,PANEL_Y+18,s,chg?C_AMBER:C_SEC,2);}
  const char*lab[2]={str[lang][S_BACK],str[lang][S_QUIT]};
  for(int i=0;i<2;i++){
@@ -197,46 +209,103 @@ static void draw(int first){
  icon(ICN_O,hx,hy-1,C_PS_O);text(2,hx+18,hy+1,str[lang][S_BACK],C_SEC,0);
 }
 
+// The panel is drawn on the picture being shown, so wiping and redrawing it there flickers. After the first time it is
+// made a few rows at a time in a small buffer of our own, and only the finished rows go to the screen.
+#define BAND 8
+static void draw(int first){
+ static u16_ band[512*BAND];volatile u16_*scr=fb;
+ if(first){scene(1);return;}
+ for(int y=PANEL_Y+12;y<272;y+=BAND){
+  clip0=y;clip1=y+BAND>272?272:y+BAND;fb=band-y*512;
+  scene(0);
+  for(int j=clip0;j<clip1;j++)for(int x=16;x<464;x++)scr[j*512+x]=band[(j-y)*512+x];
+ }
+ clip0=0;clip1=272;fb=scr;
+}
+
+#ifdef DIAG
+// A trial build that films itself on the PSP: DIAG ms after the start it presses HOME and some keys, and keeps what the
+// screen really shows at every step (read as the display reads it). Written to ORBIT_DEBUG once the game is running again.
+static struct{SceUID id;char n[16];}snaps[14];static int nSnap;static char dl[3000];static int dn;
+static void dlog(const char*k,unsigned v){if(dn>2900)return;strcpy(dl+dn,k);dn+=strlen(k);dl[dn++]=' ';for(int i=28;i>=0;i-=4)dl[dn++]="0123456789ABCDEF"[v>>i&15];dl[dn++]='\n';}
+static void snap(const char*n){
+ void*b=NULL;int w=0,f=0;if(nSnap>=14||sceDisplayGetFrameBuf(&b,&w,&f,0)<0||!b)return;
+ static const int parts[]={2,8,9};SceUID id=-1;for(int i=0;i<3&&id<0;i++)id=sceKernelAllocPartitionMemory(parts[i],"OHdiag",PSP_SMEM_High,480*272*2,NULL);
+ dlog(n,id);if(id<0)return;
+ volatile unsigned*q=(volatile unsigned*)(((unsigned)b&0x1FFFFFFF)|0x40000000);volatile u16_*h=(volatile u16_*)q;u16_*o=sceKernelGetBlockHeadAddr(id);
+ for(int y=0;y<272;y++)for(int x=0;x<480;x++){int i=y*w+x;unsigned c;
+  if(f==PSP_DISPLAY_PIXEL_FORMAT_8888){c=q[i];c=(c>>3&31)|(c>>10&63)<<5|(c>>19&31)<<11;}
+  else{c=h[i];if(f==PSP_DISPLAY_PIXEL_FORMAT_5551)c=(c&31)|(c>>5&31)<<6|(c>>10&31)<<11;else if(f==PSP_DISPLAY_PIXEL_FORMAT_4444)c=(c&15)<<1|(c>>4&15)<<7|(c>>8&15)<<12;}
+  *o++=c;}
+ strcpy(snaps[nSnap].n,n);snaps[nSnap++].id=id;
+}
+static void snapSave(void){
+ char p[64];SceUID fd;
+ for(int i=0;i<nSnap;i++){if(snaps[i].id<0)continue;
+  strcpy(p,"ms0:/ORBIT_DEBUG/");strcat(p,snaps[i].n);strcat(p,".RAW");fd=sceIoOpen(p,PSP_O_WRONLY|PSP_O_CREAT|PSP_O_TRUNC,0777);
+  if(fd>=0){sceIoWrite(fd,sceKernelGetBlockHeadAddr(snaps[i].id),480*272*2);sceIoClose(fd);}
+  sceKernelFreePartitionMemory(snaps[i].id);snaps[i].id=-1;}
+ fd=sceIoOpen("ms0:/ORBIT_DEBUG/PLUGIN.TXT",PSP_O_WRONLY|PSP_O_CREAT|PSP_O_TRUNC,0777);if(fd>=0){sceIoWrite(fd,dl,dn);sceIoClose(fd);}
+}
+static unsigned film(void){
+ static const struct{int t;unsigned b;}k[]={{0,HOME},{1500,PSP_CTRL_RIGHT},{2300,PSP_CTRL_DOWN},{3100,PSP_CTRL_DOWN},{3900,PSP_CTRL_DOWN},{4700,PSP_CTRL_UP},{5500,PSP_CTRL_CIRCLE},{9000,HOME},{10000,PSP_CTRL_RIGHT},{10800,PSP_CTRL_CROSS}};
+ static unsigned t0;unsigned now=sceKernelGetSystemTimeLow();if(!t0)t0=now|1;int m=(int)((now-t0)/1000)-DIAG;
+ for(unsigned i=0;i<sizeof k/sizeof*k;i++)if(m>=k[i].t&&m<k[i].t+150)return k[i].b;
+ return 0;
+}
+#define SNAP(n) snap(n)
+#define DLOG(k,v) dlog(k,(unsigned)(v))
+#else
+#define SNAP(n)
+#define DLOG(k,v)
+#define snapSave()
+#endif
 // ---- the buffer on show ----
 static void*gameBuf;static int gameW,gameFmt;static volatile unsigned*bufStart;
-static SceUID saveId=-1;static unsigned*saved;
+static SceUID bufId=-1;
 static int takeScreen(void){
  void*b=NULL;int w=0,f=0;
  if(sceDisplayGetFrameBuf(&b,&w,&f,0)<0||!b||w<480||w>1024)return -1;
- static const int parts[]={2,1,8};
- for(unsigned i=0;i<3&&saveId<0;i++){
+ // 8: extra memory that games don't use (every PSP but the first model). 2: the game's own, if it left any. Never 1, the
+ // system's: the PSP hangs (GTA Liberty City Stories, which fills 2 while playing). With neither, Sony's screen comes.
+ static const int parts[]={8,2};
+ for(unsigned i=0;i<2&&bufId<0;i++){
 #ifdef SELFTEST
   if(parts[i]!=2)continue;
 #endif
-  saveId=sceKernelAllocPartitionMemory(parts[i],"OrbitHome",PSP_SMEM_High,SAVE_BYTES,NULL);}
- if(saveId<0)return -2;
- saved=sceKernelGetBlockHeadAddr(saveId);
+  bufId=sceKernelAllocPartitionMemory(parts[i],"OrbitHome",PSP_SMEM_High,BUF_BYTES,NULL);}
+ if(bufId<0)return -2;
  gameBuf=b;gameW=w;gameFmt=f;
- bufStart=(volatile unsigned*)(((unsigned)b&0x1FFFFFFF)|0x40000000);  // past the cache: what the screen really shows
+ // Both past the cache: the game's drawing done a moment ago may still sit there if its buffer is in main memory, and
+ // ours must be in memory for the screen to find it.
+ bufStart=(volatile unsigned*)(((unsigned)sceKernelGetBlockHeadAddr(bufId)&0x1FFFFFFF)|0x40000000);
  fb=(volatile u16_*)bufStart;
- // The game's drawing done a moment ago may still sit in the cache if its buffer is in main memory.
  sceKernelDcacheWritebackInvalidateAll();
- for(int i=0;i<SAVE_BYTES/4;i++)saved[i]=bufStart[i];
- // Its picture, darkened, as our background. In place and forwards: each pixel written lies at or before the one read
- // (rows are 512 wide here and at least as long in the game's buffer, except 480-wide ones, handled from the copy).
- for(int y=0;y<272;y++)for(int x=0;x<480;x++){
-  int r,g,bl,i=y*w+x;
-  if(f==PSP_DISPLAY_PIXEL_FORMAT_8888){unsigned c=(w<512&&i<SAVE_BYTES/4)?saved[i]:bufStart[i];r=c&255;g=c>>8&255;bl=c>>16&255;}
-  else{unsigned c=i<SAVE_BYTES/2?((u16_*)saved)[i]:((volatile u16_*)bufStart)[i];
-   if(f==PSP_DISPLAY_PIXEL_FORMAT_565){r=(c&31)<<3;g=(c>>5&63)<<2;bl=(c>>11&31)<<3;}
-   else if(f==PSP_DISPLAY_PIXEL_FORMAT_5551){r=(c&31)<<3;g=(c>>5&31)<<3;bl=(c>>10&31)<<3;}
-   else{r=(c&15)<<4;g=(c>>4&15)<<4;bl=(c>>8&15)<<4;}}
-  r=(r*90+9*165)>>8;g=(g*90+11*165)>>8;bl=(bl*90+15*165)>>8;
-  fb[y*512+x]=(u16_)(r>>3|(g>>2)<<5|(bl>>3)<<11);
+ DLOG("buffer",b);DLOG("width",w);DLOG("format",f);DLOG("ours",bufStart);SNAP("a_gioco");DLOG("t convert",sceKernelGetSystemTimeLow());
+ const volatile unsigned*src=(const volatile unsigned*)(((unsigned)b&0x1FFFFFFF)|0x40000000);
+ // The game's picture, darkened, as our background.
+ for(int y=0;y<272;y++){
+  for(int x=0;x<480;x++){
+   int r,g,bl,i=y*w+x;
+   if(f==PSP_DISPLAY_PIXEL_FORMAT_8888){unsigned c=src[i];r=c&255;g=c>>8&255;bl=c>>16&255;}
+   else{unsigned c=((const volatile u16_*)src)[i];
+    if(f==PSP_DISPLAY_PIXEL_FORMAT_565){r=(c&31)<<3;g=(c>>5&63)<<2;bl=(c>>11&31)<<3;}
+    else if(f==PSP_DISPLAY_PIXEL_FORMAT_5551){r=(c&31)<<3;g=(c>>5&31)<<3;bl=(c>>10&31)<<3;}
+    else{r=(c&15)<<4;g=(c>>4&15)<<4;bl=(c>>8&15)<<4;}}
+   r=(r*90+9*165)>>8;g=(g*90+11*165)>>8;bl=(bl*90+15*165)>>8;
+   fb[y*512+x]=(u16_)(r>>3|(g>>2)<<5|(bl>>3)<<11);
+  }
+  if(y==136)SNAP("b_meta");
  }
+ DLOG("t end",sceKernelGetSystemTimeLow());SNAP("c_convertito");
  return 0;
 }
 static void showOurs(void){sceDisplaySetFrameBuf((void*)bufStart,512,PSP_DISPLAY_PIXEL_FORMAT_565,PSP_DISPLAY_SETBUF_NEXTFRAME);}
-static void freeSave(void){if(saveId>=0){sceKernelFreePartitionMemory(saveId);saveId=-1;}}
 static void giveScreen(void){
- for(int i=0;i<SAVE_BYTES/4;i++)bufStart[i]=saved[i];
+ SNAP("x_chiude");
  sceDisplaySetFrameBuf(gameBuf,gameW,gameFmt,PSP_DISPLAY_SETBUF_NEXTFRAME);
- freeSave();
+ sceKernelDelayThread(34000);          // two frames: our buffer is really off the screen before its memory goes back
+ if(bufId>=0){sceKernelFreePartitionMemory(bufId);bufId=-1;}
 }
 
 // ---- pausing the game: its own (user mode) threads only ----
@@ -262,6 +331,9 @@ static unsigned pad(void){
  static unsigned t0;unsigned now=sceKernelGetSystemTimeLow();if(!t0)t0=now|1;unsigned m=(now-t0)/1000;b=0;
  #define AT(a,k) if(m>(a)&&m<(a)+150)b=k;
  AT(SELFTEST,HOME)AT(SELFTEST+500,PSP_CTRL_RIGHT)AT(SELFTEST+1000,PSP_CTRL_DOWN)AT(SELFTEST+1500,PSP_CTRL_DOWN)AT(SELFTEST+3000,PSP_CTRL_CROSS)AT(SELFTEST+3500,PSP_CTRL_DOWN)AT(SELFTEST+4000,PSP_CTRL_CROSS)AT(SELFTEST+6000,HOME)
+#endif
+#ifdef DIAG
+ b|=film();
 #endif
  return b;
 }
@@ -292,13 +364,16 @@ static void panel(void){
  int r=takeScreen();
  if(r<0){release();popup(1);stopNow=1;return;}   // no room or no picture: Sony's screen from the next press on
  focus=0;row=0;vol=volume();mute=0;
- draw(1);showOurs();
+ draw(1);DLOG("t drawn",sceKernelGetSystemTimeLow());showOurs();DLOG("held",nHeld);
+#ifdef DIAG
+ sceKernelDelayThread(60000);SNAP("d_aperto");int key=0;
+#endif
  unsigned old=pad()|HOME;int quit=0,open=1,tick=0,batt=0;
  while(open&&!stopNow){
   sceKernelDelayThread(16000);
   unsigned b=pad(),hit=b&~old;old=b;int dirty=0;
   void*cur=NULL;int cw=0,cf=0;sceDisplayGetFrameBuf(&cur,&cw,&cf,0);
-  if(cur&&((unsigned)cur&0x1FFFFFFF)!=((unsigned)bufStart&0x1FFFFFFF)){gameBuf=cur;gameW=cw;gameFmt=cf;showOurs();}  // an interrupt of the game's swapped it
+  if(cur&&((unsigned)cur&0x1FFFFFFF)!=((unsigned)bufStart&0x1FFFFFFF)){gameBuf=cur;gameW=cw;gameFmt=cf;showOurs();DLOG("swapped",cur);}  // an interrupt of the game's swapped it
   if(hit&(PSP_CTRL_UP|PSP_CTRL_DOWN)){row+=hit&PSP_CTRL_DOWN?1:-1;row=row<0?0:row>3?3:row;dirty=1;}
   if(row==0&&hit&(PSP_CTRL_LEFT|PSP_CTRL_RIGHT)){focus=hit&PSP_CTRL_RIGHT?1:0;dirty=1;}
   if(row==1&&b&(PSP_CTRL_LEFT|PSP_CTRL_RIGHT)){
@@ -318,13 +393,26 @@ static void panel(void){
    if(++batt%60==0)dirty=1;            // the clock and the battery, now and then
   }
   if(dirty&&open)draw(0);
+#ifdef DIAG
+  if(dirty&&open&&hit&&key<6){static char n[]="e_tasto0";n[7]='0'+key++;SNAP(n);}
+#endif
  }
  // Let go of the buttons before the game sees them again.
  for(int i=0;i<60&&pad()&(HOME|PSP_CTRL_CROSS|PSP_CTRL_CIRCLE);i++)sceKernelDelayThread(16000);
  giveScreen();
- release();
+ release();DLOG("quit",quit);
+#ifdef DIAG
+ sceKernelDelayThread(100000);SNAP("y_chiuso");
+#endif
+ snapSave();
+#if defined(DIAG)&&!defined(SELFTEST)
+ // ARK refuses to leave while the game has a dialog of Sony's open: say so, and keep asking.
+ for(int i=0;quit&&i<40;i++){
+  DLOG("save module",sceKernelFindModuleByName("sceVshSDUtility_Module"));DLOG("dialog module",sceKernelFindModuleByName("sceDialogmain_Module"));snapSave();
+  noteWrite();leave();sceKernelDelayThread(1500000);}
+#endif
 #ifndef SELFTEST
- if(quit){noteWrite();sctrlArkExitLauncher();sceKernelDelayThread(3000000);}  // comes back only if ARK refused (a save dialog is open)
+ if(quit){noteWrite();leave();sceKernelDelayThread(3000000);}  // comes back only if ARK refused (a save dialog is open)
 #else
  (void)quit;
 #endif
@@ -333,6 +421,7 @@ static void panel(void){
 // OrbitOS's settings: "name=number" lines. Read once, a little at a time; what isn't there keeps its usual value.
 static void setting(const char*k,int v){
  if(!strcmp(k,"lang")){if(v>=0&&v<9)lang=v;}
+ else if(!strcmp(k,"accent")){if(v>=0&&v<ACC_N)accent=accCol[v];}
  else if(!strcmp(k,"psave"))ps.manual=v==1;else if(!strcmp(k,"psmute"))ps.muted=v==1;
  else if(!strcmp(k,"pspct")){if(v>=0&&v<=90)ps.pct=v;}
  else if(!strcmp(k,"psbright")){if(v>=0&&v<=2)ps.bright=v;}

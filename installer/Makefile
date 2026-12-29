@@ -7,7 +7,7 @@ INCDIR =
 LIBDIR = vendor/ark/lib
 CFLAGS = $(TESTFLAGS) -O2 -G0 -Wall -std=gnu11 -D_GNU_SOURCE -DWORDMARK=\"OrbitOS\" -Wno-format-truncation -Wno-stringop-truncation -Wno-misleading-indentation
 ASFLAGS = $(CFLAGS)
-LIBS = -lpspgu -lpsppower -lpsprtc -lpspwlan -lpsputility -lm -lpspsystemctrl_user
+LIBS = -lpspgu -lpsppower -lpsprtc -lpspwlan -lpsputility -lm -lpspkubridge -lpspsystemctrl_user
 EXTRA_TARGETS = EBOOT.PBP
 PSP_EBOOT_TITLE = OrbitOS Installer
 PSP_EBOOT_ICON = build/ICON0.PNG

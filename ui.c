@@ -107,7 +107,7 @@ void statusBar(void){
  x-=24;battery(x,9,st.hasBatt?st.batt:0,C_INK,st.charging?C_AMBER:psOn?C_PS_T:C_INK);
  if(st.charging){x-=3+iconW(IC_BOLT_9);icon(IC_BOLT_9,x,11,C_AMBER);}
  x-=10;
- if(st.freeErr<0)snprintf(s,sizeof s,"?");else fmtSize(s,sizeof s,st.freeBytes);
+ fmtFree(s,sizeof s);
  x-=text(F_STATUS,x,7,16,s,C_INK,2,0)+4;
  x-=12;icon(IC_SIMCARD_12,x,9,C_SEC);
  x-=10+13;
@@ -175,6 +175,11 @@ int playPill(int xr,int yc,const char*label){
  btnGlyph('x',x+5,y+4,15,RGBA(29,20,4,36),C_ONAMB);
  text(F_BTN,x+25,y+4,15,label,C_ONAMB,0,0);
  return w;
+}
+int focusBar(int x,int y,int w,int h,float r,int y0,int y1){
+ int a=x<0?0:x,b=x+w>SCR_W?SCR_W:x+w,c=y<y0?y0:y,d=y+h>y1?y1:y+h;
+ if(a>=b||c>=d)return 0;
+ gfxClip(a,c,b,d);rrect(x,y,w,h,r,C_INK);return 1;
 }
 void focusRing(const BoxAnim*b,int dx,int dy){
  ring(ri(animVal(&b->x))+dx,ri(animVal(&b->y))+dy,ri(animVal(&b->w)),ri(animVal(&b->h)),b->r,2,C_INK);

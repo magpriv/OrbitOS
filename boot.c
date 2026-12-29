@@ -16,8 +16,9 @@
 #define RX 78.f
 #define RY 24.f
 #define TILT -.21f
-#define TOTAL 2700
-#define FADE 350
+#define SPEED 1.8f   // times in draw() are for a slower film: this is how much faster it runs
+#define TOTAL 1200
+#define FADE 150
 static volatile int done;static void(*job)(void);
 static int thread(SceSize a,void*b){(void)a;(void)b;job();done=1;sceKernelExitDeleteThread(0);return 0;}
 static float clamp(float x){return x<0?0:x>1?1:x;}
@@ -59,12 +60,12 @@ void bootAnim(void(*load)(void)){
   nowUs=sceKernelGetSystemTimeLow();float ms=(nowUs-t0)/1000.f;
 #ifdef SELFTEST
   static int fr;ms=fr++*50/3.f;   // a steady clock, so the pictures below show the same moments every time
-  static int sh;char nm[16];int take=sh<12&&ms>=150+sh*230;
+  static int sh;char nm[16];int take=sh<12&&ms>=80+sh*110;
 #endif
   sceCtrlPeekBufferPositive(&pad,1);if(pad.Buttons&~old&0xFFFF)skip=1;old=pad.Buttons;
   if(!end&&done&&(skip||ms>=TOTAL))end=nowUs|1;
   float f=end?clamp((nowUs-end)/1000.f/FADE):0;
-  gfxBegin(C_GROUND);draw(ms);
+  gfxBegin(C_GROUND);draw(ms*SPEED);
   if(f>0)rect(0,0,SCR_W,SCR_H,withAlpha(C_GROUND,f));
   gfxEnd();
 #ifdef SELFTEST
