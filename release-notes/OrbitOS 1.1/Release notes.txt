@@ -1,0 +1,23 @@
+﻿OrbitOS 1.1
+Date: 24 December 2026
+
+
+NEW
+- Animated start-up screen: the moon draws the orbit, the planet lights up and the name appears.
+  - It lasts about 3 seconds and any button skips it.
+  - It doesn't play when you quit a game.
+  - Turn it off in Settings > Start-up animation.
+- Debug mode, turned on together with USB mode:
+  - the computer leaves a test on the card and the PSP runs it by itself;
+  - the test presses buttons, saves screenshots and measures speed, memory and battery;
+  - at the end the PSP goes back to USB mode with the results;
+  - SELECT stops the test.
+
+CHANGES
+- If the computer disconnects, USB mode closes by itself.
+- When leaving USB mode, the Updates screen opens if there is an update on the card.
+- The log records the state of the USB connection.
+
+KNOWN LIMITS
+- When leaving USB mode, a test that was just copied may not be seen (fixed in 1.2).
+- Tests only work in the OrbitOS menus, not inside games.

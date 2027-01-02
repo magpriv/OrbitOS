@@ -1,0 +1,31 @@
+﻿OrbitOS 1.6
+Date: 25 December 2026
+
+
+NEW
+- Power saving: a switch in the PS button panel, in the menus and inside games.
+- Settings > Power saving:
+    Now                   on or off
+    Turns on by itself    Never, or under 10%...90% (default: under 40%)
+    Screen brightness     As is, Low (44%), Lowest (20%) (default: Low)
+    CPU speed in menus    As is, 222 MHz, 133 MHz (default: 222 MHz)
+    CPU speed in games    As is, 222 MHz (default: As is)
+- When it turns on by itself, it turns off by itself while charging or 3 points above the level.
+  If you turn it off by hand with a low battery, it stays off until you charge.
+- Your own brightness comes back afterwards. If you change it with the button while power saving is on, yours wins.
+- The battery at the top turns green while power saving is on.
+
+FIXES
+- Smoother Home screen: from about 30 to 60 frames per second with large covers.
+- "CPU speed" in the settings now works: before, ARK's "overclock" option blocked it.
+
+CHECKED ON THE CONSOLE
+- Automatic start (battery simulated at 39%), brightness, CPU at 222 and 133 MHz in the menus.
+- The level of the BetterBright plugin is not touched.
+
+TO BE TESTED ON THE CONSOLE
+- The switch inside games: only tested in an emulator.
+
+KNOWN LIMITS
+- USB charging works on and off: during the tests it went from 70 to 85%, then stopped.
+- The PSP's internal meter always says 333 MHz when ARK's "overclock" is on.

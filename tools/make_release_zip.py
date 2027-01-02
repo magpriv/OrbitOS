@@ -4,42 +4,41 @@ import sys, zipfile, hashlib, re
 from pathlib import Path
 README = r'''ORBITOS {ver}
 
-COSA SERVE
-- Una PSP con ARK-4 già installato.
-- Circa 20 MB liberi sulla memory stick e batteria almeno al 15%.
+WHAT YOU NEED
+- A PSP with ARK-4 already installed.
+- About 20 MB free on the memory stick, and the battery at 15% or more.
 
-INSTALLAZIONE
-1. Collega la PSP al PC (Impostazioni > Connessione USB).
-2. Copia la cartella "OrbitInstaller" in PSP\GAME sulla memory stick.
-3. Scollega la PSP e apri Gioco > Memory Stick > OrbitOS Installer.
-4. Se vuoi che la PSP si accenda in OrbitOS lascia acceso l'interruttore, poi premi X.
-5. Alla fine premi X per aprire OrbitOS.
-Finita l'installazione puoi cancellare la cartella OrbitInstaller dalla PSP.
+INSTALLATION
+1. Connect the PSP to the computer (Settings > USB Connection).
+2. Copy the "OrbitInstaller" folder to PSP\GAME on the memory stick.
+3. Disconnect the PSP and open Game > Memory Stick > OrbitOS Installer.
+4. If you want the PSP to start in OrbitOS, leave the switch on, then press X.
+5. At the end, press X to open OrbitOS.
+Once it's installed you can delete the OrbitInstaller folder from the PSP.
 
-SE QUALCOSA VA STORTO
-- Se la PSP si spegne durante l'installazione: riapri l'installer e rifallo.
-- Per tornare al menu Sony: OrbitOS > {home}.
-- Se non parte più: spegni del tutto, tieni premuto R e accendi, poi
+IF SOMETHING GOES WRONG
+- If the PSP turns off during installation: open the installer again and repeat.
+- To go back to Sony's menu: OrbitOS > {home}.
+- If it no longer starts: turn it off completely, hold R and turn it on, then
   Custom Firmware Settings > Autoboot Launcher > Disabled.
 
-OrbitOS sta sulla memory stick e non modifica la memoria interna della PSP.
-Il menu originale di ARK viene conservato (VBOOT.ARK.PBP).'''
+OrbitOS lives on the memory stick and doesn't change the PSP's internal memory.
+ARK's original menu is kept (VBOOT.ARK.PBP).'''
 r, outdir = Path(sys.argv[1]), Path(sys.argv[2])
 for ver in sys.argv[3:]:
     num = tuple(map(int, ver.split('.')))
-    # the menus have been translated since 1.4
-    home = 'Impostazioni > Schermata iniziale > Sony' if num >= (1, 4) else 'Settings > Home screen > Sony'
+    home = 'Settings > Home screen > Sony'
     txt = README.replace('{ver}', ver).replace('{home}', home)
     if num >= (2, 0):   # ARK-5 as well
-        for a, b in (('ARK-4 già', 'ARK-4 o ARK-5 già'), ('- Se non parte più: spegni', '- Se non parte più, con ARK-5: spegni del tutto e accendi tenendo premuto SELECT.\n  Con ARK-4: spegni')):
+        for a, b in (('ARK-4 already', 'ARK-4 or ARK-5 already'), ('- If it no longer starts: turn', '- If it no longer starts, with ARK-5: turn it off completely, then turn it on while holding SELECT.\n  With ARK-4: turn')):
             assert a in txt; txt = txt.replace(a, b)
     txt = txt.replace('\n', '\r\n').encode('utf-8-sig')
     out = outdir / f'OrbitOS-{ver}.zip'; v = r / 'OrbitOS - Versioni' / f'OrbitOS {ver}'; base = f'OrbitInstaller/OrbitOS {ver}/'
     with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        z.writestr('LEGGIMI.txt', txt, zipfile.ZIP_DEFLATED)
+        z.writestr('README.txt', txt, zipfile.ZIP_DEFLATED)
         z.write(r / 'capsule-psp/LICENSE', 'LICENSE.txt')
         if num >= (2, 0):   # the fonts baked into the program (the earlier versions have others)
-            for f in sorted((r / 'capsule-psp/fonts').glob('OFL-*.txt')): z.write(f, 'Licenze font/' + f.name)
+            for f in sorted((r / 'capsule-psp/fonts').glob('OFL-*.txt')): z.write(f, 'Font licences/' + f.name)
         z.write(r / 'OrbitOS - Installer/OrbitInstaller/EBOOT.PBP', 'OrbitInstaller/EBOOT.PBP')
         for n in ('EBOOT.PBP', 'orbithome.prx', 'UPDATE.TXT'): z.write(v / n, base + n)
     with zipfile.ZipFile(out) as z:

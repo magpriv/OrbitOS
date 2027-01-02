@@ -1,0 +1,57 @@
+﻿OrbitOS 2.0
+Date: 28 December 2026
+
+
+NEW
+- Colour: orange, blue, green, purple or red (Settings > Colour). It also applies to the
+  PS button panel inside games.
+- Home picture: one of your photos, fixed behind the Home screen (Settings > Home picture, or
+  triangle on a photo in Photos).
+- Statistics: total play time, the last 7 days and your most played games (Games > triangle).
+- Saved games: backup of all saves, and restore of one or all of them
+  (Settings > Saved games, or Games > triangle). The copies are in ORBIT_BACKUP.
+  ARK's folder, which sits among the saves, is never touched.
+- Compatible with ARK-5 (and still with ARK-4): starting games, overclock, quitting games and
+  updates work with both.
+- New fonts: Manrope and, for Chinese and Japanese, Noto Sans (free fonts, OFL licence).
+- Faster start-up: animation cut from about 3 to about 1.4 seconds; games, music, photos and videos load
+  while it plays. Free space (1.5 seconds on a 32 GB card) is counted later, with Home open and the PSP idle:
+  until then the last known value is shown. The times of every start are written in LAUNCH.TXT ("boot:" line).
+
+FIXES
+- Settings, Power saving, START menu and PS panel: text overlapped when moving from one item
+  to another. Now only the bar moves.
+- PS button panel inside games: the screen flickered at every button press. Now the picture
+  is prepared separately and shown only when finished.
+- PS button panel: with GTA Liberty City Stories the PSP froze during play. The game uses all
+  its memory and OrbitOS ended up in the system's; now it uses the PSP's extra memory.
+
+CHECKED ON THE CONSOLE
+- Update from 1.8, colours, Home picture, statistics.
+- Backup identical to the originals, restore of one save, deletion of the backup.
+- With ARK-5: start-up, menus, colours, photos, statistics and save data backup.
+- With ARK-5: starting games, quitting to OrbitOS from the PS button panel.
+- PS button panel: no more green or red flashes when it opens and closes (pictures taken from the PSP's screen with Tekken 6).
+- PS button panel while playing GTA Liberty City Stories.
+- Start-up, after a restart and without the animation: Home 0.7 seconds after OrbitOS starts.
+- Start-up from a completely powered-off PSP, and the new fonts.
+
+CHECKED IN THE EMULATOR
+- Faster start-up: animation, games, music, videos and photos.
+- Backup identical to the originals, restore of one and of all, deletion of a backup.
+- Six sudden power-offs during a restore: no damaged saves.
+- Colours, photos, statistics and the panel inside a game; about 60 frames per second.
+
+NOT TESTED
+- The fixed panel with games other than Tekken 6 and GTA Liberty City Stories.
+- On the console: restoring all saves at once, power-off during a restore,
+  PS button panel without flicker inside games.
+
+KNOWN LIMITS
+- While a game has a save window open, ARK doesn't allow quitting: close it and try again.
+- Backups are on the same memory stick: if the card breaks, they are lost too.
+  It's best to copy ORBIT_BACKUP to your computer.
+- The chart of the last 7 days starts empty: it counts from 2.0 onwards.
+- Time runs from starting the game to returning to OrbitOS, standby included, up to 8 hours at a time.
+- Updates are checked for damaged files, not for who made them.
+- USB charging is still irregular.

@@ -1,0 +1,19 @@
+﻿OrbitOS 1.3
+Date: 24 December 2026
+
+
+FIXES
+- Windows "Scan and fix USB Drive" message:
+  after USB mode the PSP kept using the old list of files on the card,
+  which could cause errors on the disk. Now it reads the list again every time.
+- OrbitOS waits for the card to be ready again before writing to it.
+- Log lines from the USB session stay in memory until they are saved.
+
+CHECKED ON THE CONSOLE
+- Two connections in a row with the final 1.3: no errors on the card.
+
+KNOWN LIMITS
+- If you unplug the cable without ejecting the PSP from Windows, the message may come back.
+- USB charging starts, but sometimes late.
+- Tests only work in the OrbitOS menus, not inside games.
+- In GBAdhoc the PS button still shows Sony's screen.

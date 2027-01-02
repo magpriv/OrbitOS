@@ -1,0 +1,19 @@
+﻿OrbitOS 1.2
+Date: 24 December 2026
+
+
+FIXES
+- After USB mode, OrbitOS looks for tests and updates for 10 seconds.
+  Before, it checked only once and could miss a file that was just copied.
+
+CHANGES
+- The log records what OrbitOS finds when leaving USB mode, along with any errors.
+
+CHECKED ON THE CONSOLE
+- Update from 1.1 to 1.2 driven by the computer, with automatic restart and return to USB mode: 53 seconds.
+
+KNOWN LIMITS
+- USB charging starts, but sometimes late: the battery can drop in the meantime.
+- After USB mode, the Windows "Scan and fix" message may appear (fixed in 1.3).
+- Tests only work in the OrbitOS menus, not inside games.
+- In GBAdhoc the PS button still shows Sony's screen.

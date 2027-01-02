@@ -1,0 +1,22 @@
+﻿OrbitOS 1.7
+Date: 25 December 2026
+
+
+NEW
+- Overclock: a switch in the PS button panel, in the menus and inside games.
+    On: games always run at 333 MHz. Off: they run at the speed they ask for.
+    In the menus it applies from the next game you start; inside a game, as soon as you return to playing.
+- It is the same "overclock" option as ARK's: OrbitOS changes only that line of its settings.
+- If power saving is on with "CPU speed in games" at 222 MHz, power saving wins.
+
+CHECKED ON THE CONSOLE
+- Switch in the menus: turned off and on again, the rest of ARK's settings stays identical.
+
+TO BE TESTED ON THE CONSOLE
+- The switches inside games (power saving and overclock): only tested in an emulator, where the
+  CPU's real speed can't be measured.
+
+KNOWN LIMITS
+- If you turn overclock off inside a game that was started with it on, that game runs at 222 MHz
+  until you start it again, even if it would ask for more.
+- The other limits of 1.6 remain.

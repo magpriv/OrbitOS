@@ -1,0 +1,24 @@
+﻿OrbitOS 1.0
+Date: 24 December 2026
+First version of OrbitOS
+
+
+NEW
+- New name, OrbitOS, in all the menus and on the PS button screen inside games.
+- New icon: a planet with its orbit.
+- New Settings > Updates screen to update OrbitOS from the PSP:
+  - while the computer is using the card, OrbitOS doesn't write to it;
+  - every file is checked before and after copying;
+  - the previous version is kept aside and can be restored;
+  - if the PSP turns off halfway, the missing file is recovered at the next start.
+- Starts directly in the menu at power-on and when quitting games.
+- Themed PS button panel, in the menus and inside ISO games.
+- Volume bar that appears when you change the volume.
+- Charging over USB (Settings > Charge over USB).
+
+FIXES
+- The log and settings are no longer written to the card during USB mode.
+  This is the most likely cause of the old error 80020001.
+
+KNOWN LIMITS
+- In GBAdhoc the PS button still shows Sony's screen.

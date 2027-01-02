@@ -1,0 +1,34 @@
+﻿OrbitOS 1.8
+Date: 25 December 2026
+
+
+FIXES
+- Files: with very long names (over 111 characters) the wrong file could be deleted.
+  Now the right one is; if the path is too long, OrbitOS says so and touches nothing.
+- Settings: they are written to a new file which is then swapped in, so a sudden power-off
+  doesn't lose them.
+- Updates: if the power goes out while the home screen is being swapped, the PSP starts in
+  Sony's menu. Opening OrbitOS from the Game menu puts everything back in order.
+- Log (LAUNCH.TXT): past 128 KB it starts a new one and keeps the previous one as LAUNCH.OLD.
+- Damaged games, covers and music: stricter checks. Music stops after one round of
+  unreadable songs instead of trying forever.
+
+NEW
+- Settings > Automatic tests, off by default: tests left on the card by the computer only run
+  if it is on.
+
+CHECKED ON THE CONSOLE
+- Installation of 1.8 with the new swap, three rounds of the menus at 60 frames per second,
+  memory use always the same, the tests switch.
+
+CHECKED IN THE EMULATOR
+- Deleting with long names, recovery after an interrupted save and an interrupted update,
+  133 test files, almost all damaged, test ignored when the switch is off.
+
+NOT TESTED
+- Stopping the music after only unreadable songs.
+
+KNOWN LIMITS
+- Updates are checked for damaged files, not for who made them.
+- USB charging is still irregular.
+- The switches inside games have not been confirmed on the console yet.

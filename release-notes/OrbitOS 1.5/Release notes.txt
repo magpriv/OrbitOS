@@ -1,0 +1,16 @@
+﻿OrbitOS 1.5
+Date: 25 December 2026
+
+
+CHANGES
+- USB charging: if the battery isn't charging, OrbitOS turns the charger off and on and tries again,
+  in USB mode too.
+- The log records the battery's data (voltage and capacity).
+
+CHECKED ON THE CONSOLE
+- Update from 1.4 and automatic restart.
+
+KNOWN LIMITS
+- USB charging still does NOT work: in a four-minute test the battery dropped from 77 to 73%.
+  Cause not found. Use a wall charger.
+- The other limits of 1.4 remain.

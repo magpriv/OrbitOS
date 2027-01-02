@@ -1,4 +1,4 @@
-# File prodotti dalla compilazione
+# Build output
 build/
 *.o
 *.elf
@@ -12,13 +12,13 @@ build/
 /installer/PARAM.SFO
 /installer/*.prx
 
-# Font: da aggiungere a mano (vedi README)
+# Fonts: to be added by hand (see README)
 /fonts/*.ttf
 
-# Librerie di ARK-4: da aggiungere a mano (vedi README)
+# ARK-4 libraries: to be added by hand (see README)
 *.a
 
-# Copie di lavoro e contenuti della PSP
+# Working copies and PSP contents
 /pronto/
 /test/risultati-*
 punto-ripristino*/
@@ -32,7 +32,7 @@ __pycache__/
 *.pyc
 venv/
 
-# Windows, macOS ed editor
+# Windows, macOS and editors
 Thumbs.db
 desktop.ini
 .DS_Store
